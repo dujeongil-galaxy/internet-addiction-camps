@@ -12,6 +12,11 @@
 
 立場は明記しています。これは記録であり、弁護ではありません。暴力の方法は一切書かず、事件を美化もしません。
 
+## 自測ページとおすすめカード
+
+- 60問セルフテスト：https://dujeongil-galaxy.github.io/internet-addiction-camps/am-i-a-good-parent/ —— 6つの領域にそれぞれ10問、すべて行動を問う問題です。答えはブラウザ内だけに保存されます。問題は当面中国語のみです。翻訳すると言葉の重みが変わるため、他言語版はまだ作っていません。ページにはソースボタンがあります。
+- おすすめカード：トップページに「ブレイクアウト13」（Steam App 2095300）のカードを掲載しています。単なるリンクではありません。ALT Labが2023年に発売したフルモーションビデオ形式のインタラクティブ叙事ゲームで、実話を題材にしています。おすすめする理由：この記録は事件のあとから書かれていますが、ゲームでは中にいる立場で選択でき、「あなたのためだから」が手続きに分解されます。
+
 ## 構成
 
 | 章 | 内容 |
@@ -33,12 +38,18 @@
 ## ファイル構成
 
 ```
-index.html     単一ファイル完結（インラインCSS、タイムライン、JSON-LD）
-favicon.svg    サイトアイコン
-robots.txt     クロール許可と sitemap の指定
-sitemap.xml    1ページ用サイトマップ
-.nojekyll      GitHub Pages の Jekyll 処理を無効化
-README*.md     中・英・日・韓の4言語
+index.html                      中文の源ページ（インラインCSS、タイムライン、JSON-LD）
+am-i-a-good-parent/index.html   60問セルフテスト（中国語のみ、ソースボタン付き）
+en/ ja/ ko/                     四言語の静的ページ（i18n_build.py が生成）
+scripts/i18n-data.tsv           四言語の辞書
+scripts/i18n_build.py           静的ページの生成器
+scripts/verify_i18n.py          四言語の検証と故障注入
+scripts/verify-extras.py        自測ページ・カードの検証と故障注入
+favicon.svg                     サイトアイコン
+robots.txt                      クロール許可と sitemap の指定
+sitemap.xml                     サイトマップ
+.nojekyll                       GitHub Pages の Jekyll 処理を無効化
+README*.md                      中・英・日・韓の4言語
 ```
 
 ## 出典と免責

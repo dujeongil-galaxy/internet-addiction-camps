@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>你是一个合格的父母吗？60 题自测（不联网 · 不上传）</title>
+<meta name="description" content="60 道行为题，6 个维度：情绪、倾听、边界、尊重、诚实、自省。不给证书，只把你已经在做的事摆到面前。答案只存在你自己的浏览器里。" />
+<meta name="keywords" content="合格的父母,父母自测,亲子关系,家庭教育,原生家庭,打孩子,隐私边界,情绪失控,父母测试题" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="双休购 ShuangxiuGo" />
+<link rel="canonical" href="https://dujeongil-galaxy.github.io/internet-addiction-camps/am-i-a-good-parent/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="双休购 ShuangxiuGo" />
+<meta property="og:title" content="你是一个合格的父母吗？60 题自测" />
+<meta property="og:description" content="法律不会因为你没通过就禁止你生孩子。这份卷子也不发证。它只是把你将来会做的事，提前摆在你面前。" />
+<meta property="og:url" content="https://dujeongil-galaxy.github.io/internet-addiction-camps/am-i-a-good-parent/" />
+<meta property="og:locale" content="zh_CN" />
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1a1a1a" />
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --ink:#1a1a1a;
+    --ink2:#3f4247;
+    --mut:#82868c;
+    --line:#e2ded6;
+    --bg:#f7f5f0;
+    --card:#fff;
+    --accent:#9b2226;
+    --gold:#c8a27a;
+  }
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+    line-height:1.9;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:800px;margin:0 auto;padding:0 20px 80px}
+
+  header.hero{background:var(--ink);color:#fff;padding:56px 20px 48px}
+  .hero-inner{max-width:800px;margin:0 auto}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.16em;color:var(--gold);
+    border:1px solid rgba(200,162,122,.45);border-radius:2px;padding:4px 10px;margin-bottom:20px}
+  h1{margin:0 0 16px;font-size:clamp(25px,5vw,38px);line-height:1.35;font-weight:800;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:#d98b6a}
+  .sub{margin:0;color:#a9a9a9;font-size:15px;max-width:660px}
+  .meta{margin-top:16px;font-size:12.5px;color:#7d7d7d;letter-spacing:.04em}
+
+  .screen{display:none}
+  .screen.active{display:block}
+
+  .verdict{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:24px 24px;margin:-24px 0 40px;box-shadow:0 12px 30px -24px rgba(0,0,0,.5)}
+  .verdict p{margin:0;color:var(--ink2);font-size:15px}
+  .verdict p+p{margin-top:12px}
+  .verdict b{color:var(--accent)}
+
+  h2.sec{font-size:19px;margin:44px 0 6px;letter-spacing:-.2px}
+  h2.sec .num{display:inline-block;min-width:26px;font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.06em;margin-right:6px}
+  .sec-note{margin:0 0 18px;color:var(--mut);font-size:14px}
+  p{margin:0 0 13px}
+  ul,ol{margin:0 0 16px;padding-left:22px}
+  li{margin-bottom:9px}
+  .muted{color:var(--mut);font-size:13.5px}
+
+  .dims{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 24px}
+  .dimcard{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+  .dimcard b{display:block;font-size:14.5px;margin-bottom:4px}
+  .dimcard span{font-size:13px;color:var(--mut);line-height:1.7}
+
+  .btn{display:inline-block;border:0;cursor:pointer;font-family:inherit;
+    background:var(--ink);color:#fff;font-size:16px;font-weight:700;
+    padding:14px 34px;border-radius:3px;letter-spacing:.04em;transition:.18s}
+  .btn:hover{background:#000}
+  .btn.ghost{background:transparent;color:var(--ink2);border:1px solid var(--line);font-weight:600;font-size:14px;padding:11px 20px}
+  .btn.ghost:hover{background:#fff;border-color:var(--gold)}
+  .btn:disabled{background:#c9c6c0;cursor:not-allowed}
+  .center{text-align:center}
+
+  .notice{margin:32px 0 0;padding:16px 18px;background:#fbf7ef;border:1px solid #e8dcc8;
+    font-size:13px;color:#6b6355;line-height:1.85}
+
+  /* 答题区 */
+  .qbar{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.95);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);padding:12px 0 10px;margin-bottom:22px}
+  .qbar-in{max-width:800px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:14px}
+  .qbar-t{font-size:13px;color:var(--ink2);font-weight:700;white-space:nowrap}
+  .qbar-t span{color:var(--mut);font-weight:400}
+  .track{flex:1;height:4px;background:#e6e2da;border-radius:2px;overflow:hidden}
+  .fill{height:100%;width:0;background:var(--accent);transition:width .3s}
+
+  .q{background:var(--card);border:1px solid var(--line);padding:16px 18px 14px;margin-bottom:11px}
+  .q.answered{border-color:#d9d3c7}
+  .qt{font-size:15px;line-height:1.75;color:var(--ink);margin-bottom:12px}
+  .qt i{font-style:normal;color:var(--mut);font-size:12.5px;margin-right:6px;font-variant-numeric:tabular-nums}
+  .opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .opt{font-size:12.5px;padding:9px 2px;border:1px solid var(--line);background:#fbfaf6;border-radius:3px;
+    cursor:pointer;text-align:center;color:var(--ink2);user-select:none;transition:.14s;line-height:1.4}
+  .opt:hover{border-color:var(--gold);color:var(--ink)}
+  .opt.sel{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+  .nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:22px 0 0;flex-wrap:wrap}
+  .nav .left{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* 结果 */
+  .scorebox{background:var(--ink);color:#fff;padding:34px 26px;margin:0 0 8px;text-align:center}
+  .scorebox .lv{font-size:12px;letter-spacing:.2em;color:var(--gold);margin-bottom:10px}
+  .scorebox .big{font-family:Georgia,serif;font-size:64px;line-height:1;font-weight:700}
+  .scorebox .big small{font-size:20px;color:#8e8e8e;font-weight:400}
+  .scorebox .say{margin:16px auto 0;max-width:560px;font-size:14.5px;color:#cfcfcf;line-height:1.85}
+  .scorebox.red{border-bottom:4px solid var(--accent)}
+
+  .bars{margin:26px 0 6px}
+  .bar{margin-bottom:14px}
+  .bar .bh{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px}
+  .bar .bh b{font-weight:700}
+  .bar .bh em{font-style:normal;color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums}
+  .bar .bt{height:7px;background:#eae6de;border-radius:4px;overflow:hidden}
+  .bar .bf{height:100%;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .lvl-ok{background:#4b7b62}
+  .lvl-mid{background:#c08a3e}
+  .lvl-low{background:var(--accent)}
+
+  .dimfb{background:var(--card);border:1px solid var(--line);padding:16px 18px;margin-bottom:10px}
+  .dimfb h4{margin:0 0 6px;font-size:15px}
+  .dimfb h4 span{font-size:12px;font-weight:400;color:var(--mut);margin-left:8px}
+  .dimfb p{margin:0;font-size:14px;color:var(--ink2)}
+  .dimfb p+p{margin-top:8px}
+
+  .redline{border:1px solid #e3c9c0;background:#fdf6f4;border-left:4px solid var(--accent);padding:18px 20px;margin:24px 0}
+  .redline h3{margin:0 0 10px;font-size:16px;color:var(--accent)}
+  .redline ul{margin:0;padding-left:20px}
+  .redline li{font-size:14px;color:#6d4038;margin-bottom:8px}
+
+  .todo{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:22px 0}
+  .todo h3{margin:0 0 12px;font-size:16px}
+  .todo ol{margin:0;padding-left:20px}
+  .todo li{font-size:14.5px;color:var(--ink2);margin-bottom:10px}
+  .todo b{color:var(--ink)}
+
+  blockquote{margin:22px 0;padding:4px 0 4px 20px;border-left:3px solid var(--gold);color:var(--ink2);font-size:15px}
+  blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--mut)}
+
+  footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);line-height:1.8}
+  footer a{color:var(--mut)}
+  .home{display:inline-block;margin-bottom:14px;font-size:12.5px;color:var(--mut);text-decoration:none}
+  .home:hover{color:var(--accent)}
+
+  @media (max-width:560px){
+    .dims{grid-template-columns:1fr}
+    .opt{font-size:11px;padding:9px 0}
+    .scorebox .big{font-size:52px}
+    .wrap{padding:0 16px 64px}
+  }
+  @media print{
+    header.hero,.qbar,.nav,.btn,.home{display:none!important}
+    body{background:#fff}
+    .scorebox{background:#fff;color:#000;border:1px solid #000}
+    .scorebox .say,.scorebox .big small{color:#333}
+  }
+  .repo-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .repo-bar a{display:inline-block;padding:4px 10px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#d7d7d7;font-size:12px;line-height:1.5;text-decoration:none}
+  .repo-bar a:hover{border-color:var(--gold);color:var(--gold)}
+  .repo-bar a.src{border-color:var(--gold);color:var(--gold);font-weight:700}
+  .lang-note{margin:10px 0 0;color:#7d7d7d;font-size:12px;letter-spacing:.02em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="kicker">专题自测 · 60 题</span>
+    <h1>你是一个<em>合格的父母</em>吗？</h1>
+    <p class="sub">法律不会因为你没通过就禁止你生孩子。这份卷子也不发证，不给分档的荣誉。它只做一件事：把你已经在做的、或者将来会做的那些事，一条条摆到你面前。</p>
+    <p class="meta">不联网 · 不上传 · 答案只存在你自己的浏览器里</p>
+    <p class="lang-note">题目暂只提供中文版——翻译会改掉问题的分量；主站其他页面支持中英日韩。</p>
+    <nav class="repo-bar" aria-label="Repository / 源码">
+      <a href="../">返回案件记录</a>
+      <a class="src" href="https://github.com/dujeongil-galaxy/internet-addiction-camps" target="_blank" rel="noopener">源码</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ 首页 ============ -->
+<section class="screen active" id="scr-intro">
+
+  <div class="verdict">
+    <p>这份卷子有 60 道题，全部是行为题，不是态度题。它不问"你爱不爱孩子"——几乎所有人都答爱；它问的是<b>上周你实际做了什么</b>。</p>
+    <p>真正的评分人不是你，也不是我，是那个每天和你住在一起的人。<b>你现在给自己打的分，二十年后他会重新打一遍。</b></p>
+  </div>
+
+  <h2 class="sec"><span class="num">01</span>考什么</h2>
+  <p class="sec-note">六个维度，各 10 题。分数低的，就是最先出问题的地方。</p>
+  <div class="dims">
+    <div class="dimcard"><b>情绪与失控</b><span>你在家里用什么方式解决冲突：道理、音量，还是手。</span></div>
+    <div class="dimcard"><b>沟通与倾听</b><span>孩子跟你说真话的成本有多高。</span></div>
+    <div class="dimcard"><b>边界与隐私</b><span>你分不分得清"我要知道"和"我该知道"。</span></div>
+    <div class="dimcard"><b>尊重与独立</b><span>孩子是你的作品，还是一个人。</span></div>
+    <div class="dimcard"><b>诚实与示范</b><span>你嘴上立的规矩，你自己守不守。</span></div>
+    <div class="dimcard"><b>责任与自省</b><span>出问题时，你先看孩子，还是先看自己。</span></div>
+  </div>
+
+  <h2 class="sec"><span class="num">02</span>怎么答</h2>
+  <ul>
+    <li>五个选项：<b>完全不是 / 不太是 / 说不清 / 比较是 / 完全是</b>。按<b>过去半年</b>的真实情况答，不按"我应该"答。</li>
+    <li>有些题是<b>反向</b>的（描述的是坏做法），混在中间，答之前先读完整句。</li>
+    <li>标了 <b>红线</b> 的题不进总分算法：只要触发，总分直接不作数——那些不是扣分项，是一票否决。</li>
+    <li>还没当父母也能做：把"孩子"换成"你将来那个孩子"，很多题你心里其实已经有答案了。</li>
+  </ul>
+
+  <p class="center" style="margin-top:30px">
+    <button class="btn" id="btn-start">开始 · 60 题（约 8 分钟）</button>
+  </p>
+  <p class="center muted" id="resume-line" style="display:none">
+    检测到上次没做完的记录 · <a href="#" id="btn-resume" style="color:#9b2226">继续</a> ｜ <a href="#" id="btn-reset" style="color:#82868c">清空重来</a>
+  </p>
+
+  <div class="notice">
+    <b>关于这份测试的边界：</b>它不是心理量表，没有经过信效度检验，不能作为诊断，也不能拿来给别人定罪。它的用处只有一个——逼你在一些平时会绕过去的问题上停留三秒钟。<br />
+    如果你在答题时发现自己在某些条目上"不敢选真实答案"，那本身就是结果的一部分。
+  </div>
+</section>
+
+<!-- ============ 答题 ============ -->
+<section class="screen" id="scr-quiz">
+  <div class="qbar">
+    <div class="qbar-in">
+      <div class="qbar-t" id="qbar-t">第一部分<span> · 情绪与失控</span></div>
+      <div class="track"><div class="fill" id="qfill"></div></div>
+    </div>
+  </div>
+  <div id="qlist"></div>
+  <div class="nav">
+    <div class="left">
+      <button class="btn ghost" id="btn-prev">上一部分</button>
+      <button class="btn ghost" id="btn-quit">先放下</button>
+    </div>
+    <button class="btn" id="btn-next" disabled>下一部分</button>
+  </div>
+  <p class="muted" id="hint" style="margin-top:14px">把这一部分的 10 题都选完，才能继续。</p>
+</section>
+
+<!-- ============ 结果 ============ -->
+<section class="screen" id="scr-result">
+  <a class="home" href="../">← 回到「戒网瘾学校之后」</a>
+
+  <div class="scorebox" id="scorebox">
+    <div class="lv" id="lv-text">测评结果</div>
+    <div class="big"><span id="score-num">0</span><small> / 100</small></div>
+    <p class="say" id="score-say"></p>
+  </div>
+
+  <div id="redbox"></div>
+
+  <h2 class="sec"><span class="num">03</span>六个维度</h2>
+  <p class="sec-note">分数越低，越是你孩子的日常。</p>
+  <div class="bars" id="bars"></div>
+
+  <h2 class="sec"><span class="num">04</span>逐项说明</h2>
+  <div id="dimfbs"></div>
+
+  <h2 class="sec"><span class="num">05</span>先改这一件事</h2>
+  <div class="todo" id="todo"></div>
+
+  <blockquote>
+    "我无法想到居然是我的父母。我的亲人，我的亲属，他们眼睁睁地看着把我送到那里去了。"
+    <cite>—— 一起公开报道里的当事人自述。她那年 16 岁。</cite>
+  </blockquote>
+
+  <p>这句话之所以被记住，不是因为恨有多深，而是因为<b>伤害是从最该保护她的那一侧来的</b>。这份卷子上每一条扣分，都指向同一个方向：孩子会记住的，从来不是你说了什么道理，而是你让谁站在了他对面。</p>
+
+  <h2 class="sec"><span class="num">06</span>换个视角再答一遍</h2>
+  <p>把这 60 题原样念给你的孩子听，只把主语换一下——"我爸/我妈会……"——让他来选。你不需要他把分数说出口，你只要看他哪几题停得最久。</p>
+  <p class="muted">如果两份卷子的分数差超过 20 分，那份低的才是真的。</p>
+
+  <div class="nav" style="margin-top:26px">
+    <div class="left">
+      <button class="btn ghost" id="btn-copy">复制结果文本</button>
+      <button class="btn ghost" id="btn-print">打印 / 存 PDF</button>
+    </div>
+    <button class="btn" id="btn-again">重新测一次</button>
+  </div>
+
+  <footer>
+    <p>© 双休购 ShuangxiuGo · 本页为自测工具，非心理诊断，不构成任何法律或医疗意见。页面不联网、不埋点，答案只保存在你本机浏览器。</p>
+  </footer>
+</section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORE_KEY = "parentquiz.v1";
+
+  var DIMS = [
+    {id:"emo",  name:"情绪与失控"},
+    {id:"talk", name:"沟通与倾听"},
+    {id:"line", name:"边界与隐私"},
+    {id:"resp", name:"尊重与独立"},
+    {id:"hon",  name:"诚实与示范"},
+    {id:"own",  name:"责任与自省"}
+  ];
+
+  // rev: true 表示"越符合越差"
+  // red: 触发红线时的说明文字
+  var QS = [
+    // ---------- 1 情绪与失控 ----------
+    {d:"emo", rev:true,  red:"我打过孩子，打到有痕迹、有伤，或者需要看医生。", t:"我打过孩子，打到留下痕迹、有伤，或者需要看医生。"},
+    {d:"emo", rev:true,  t:"我生气时会提高音量、摔东西、砸门，孩子在旁边也照旧。"},
+    {d:"emo", rev:true,  red:"我对孩子说过「我后悔生你」「你怎么不去死」。", t:"我对孩子说过「我后悔生你」「你怎么不去死」这种话。"},
+    {d:"emo", rev:true,  red:"我在气头上说过「我不要你了」「你给我滚出去」。", t:"我在气头上说过「我不要你了」「你给我滚出去」。"},
+    {d:"emo", rev:false, t:"我发火的时候能说出自己的情绪（我烦、我怕、我累），而不是只说「你气死我了」。"},
+    {d:"emo", rev:false, t:"情绪上来时我能先离开房间几分钟，冷静下来再谈。"},
+    {d:"emo", rev:false, t:"孩子哭闹时，我能等他把情绪落地，再讲道理。"},
+    {d:"emo", rev:true,  t:"我把工作或婚姻里的火，发到过孩子身上。"},
+    {d:"emo", rev:false, t:"骂完、打完，我会主动跟孩子道歉，并且说清我错在哪一步。"},
+    {d:"emo", rev:true,  t:"我要求孩子控制脾气，自己却做不到。"},
+
+    // ---------- 2 沟通与倾听 ----------
+    {d:"talk", rev:true,  t:"孩子跟我说话时，我经常一边看手机一边「嗯、嗯」。"},
+    {d:"talk", rev:false, t:"孩子说完之后，我能复述一遍他的意思，确认我没听错。"},
+    {d:"talk", rev:true,  t:"孩子讲学校的事，我第一句就是评价或指点，很少先问「然后呢」。"},
+    {d:"talk", rev:false, t:"我每天至少有 15 分钟，只跟孩子说话，不做别的事。"},
+    {d:"talk", rev:true,  t:"我习惯用「你怎么又……」开头跟孩子说话。"},
+    {d:"talk", rev:false, t:"孩子说「没事」的时候，我分得清他是真没事，还是不想跟我说。"},
+    {d:"talk", rev:false, t:"我会问孩子「你怎么想」，并且真的等他说完再开口。"},
+    {d:"talk", rev:true,  t:"我常替孩子把话说完，或者中途打断他。"},
+    {d:"talk", rev:false, t:"孩子告诉我的秘密，我没有转手讲给别人听（包括亲戚和家长群）。"},
+    {d:"talk", rev:false, t:"我不知道的事，我会说「我不知道」，而不是硬给一个答案。"},
+
+    // ---------- 3 边界与隐私 ----------
+    {d:"line", rev:true,  red:"我翻过孩子的日记、聊天记录或书包，并且没告诉他。", t:"我翻过孩子的日记、聊天记录或书包，并且没有告诉他。"},
+    {d:"line", rev:false, t:"进孩子房间之前我会敲门，并等他回应。"},
+    {d:"line", rev:true,  red:"我把孩子的糗事、成绩、体重当谈资讲给别人听。", t:"我把孩子的糗事、成绩、体重当谈资讲给别人听。"},
+    {d:"line", rev:false, t:"孩子的手机和账号，我事先说清规则，而不是随时突袭检查。"},
+    {d:"line", rev:true,  red:"我在亲友面前数落孩子，说是「激将法」。", t:"我在亲友面前数落孩子，还说是为了「激将」。"},
+    {d:"line", rev:false, t:"我尊重孩子说「不」的权利，包括不想被抱、不想表演节目。"},
+    {d:"line", rev:true,  t:"孩子的东西（钱、礼物、作品），我不问就拿去用或者送人。"},
+    {d:"line", rev:true,  t:"我把孩子的事发到朋友圈、短视频，没有问过他同不同意。"},
+    {d:"line", rev:true,  t:"孩子关上门的时候，我会去门口听。"},
+    {d:"line", rev:false, t:"我分得清「我要知道」和「我该知道」。"},
+
+    // ---------- 4 尊重与独立 ----------
+    {d:"resp", rev:false, t:"孩子可以和我意见不同，我不会因此少爱他一点。"},
+    {d:"resp", rev:true,  t:"我把孩子当成我的作品、我的面子。"},
+    {d:"resp", rev:false, t:"孩子的专业、工作、伴侣，就算我不认同，决定权我也交给他。"},
+    {d:"resp", rev:true,  t:"我常用「我这是为你好」结束讨论。"},
+    {d:"resp", rev:true,  t:"孩子自己能做的事（穿衣、收拾、道歉、解决同学矛盾），我替他做了。"},
+    {d:"resp", rev:true,  t:"我拿孩子和别人家孩子比较。"},
+    {d:"resp", rev:false, t:"我能说出孩子三个跟成绩无关的优点。"},
+    {d:"resp", rev:true,  red:"我骂孩子时说「你怎么这么笨」「你没出息」「养你有什么用」。", t:"我骂孩子时会说「你怎么这么笨」「你没出息」「养你有什么用」。"},
+    {d:"resp", rev:false, t:"我承认孩子有权生气，也有权不喜欢我。"},
+    {d:"resp", rev:false, t:"孩子自己选的后果（忘带作业、丢了钱），我让他自己承担，不替他兜。"},
+
+    // ---------- 5 诚实与示范 ----------
+    {d:"hon", rev:true,  red:"我当着孩子的面撒谎，教他应付亲戚、老师或查票的人。", t:"我当着孩子的面撒小谎（请假、逃票、应付亲戚），还教他跟着说。"},
+    {d:"hon", rev:false, t:"我答应孩子的事会做到；做不到会提前说，并解释原因。"},
+    {d:"hon", rev:true,  red:"我用「再哭警察就来抓你」「不要你了」吓孩子。", t:"我用「再哭警察就来抓你」「不要你了」来吓孩子。"},
+    {d:"hon", rev:false, t:"我承诺的奖励和惩罚会兑现，不随当天心情改。"},
+    {d:"hon", rev:true,  t:"我在孩子面前说配偶或者长辈的坏话。"},
+    {d:"hon", rev:false, t:"我做错事会承认，包括对孩子承认。"},
+    {d:"hon", rev:true,  red:"我让孩子替家里的错打掩护。", t:"我让孩子替家里打掩护，比如对外说「我爸不在家」。"},
+    {d:"hon", rev:true,  t:"我定的规矩自己也不守——不让孩子玩手机，我自己抱着手机不撒手。"},
+    {d:"hon", rev:true,  t:"我在孩子面前吹嘘过占便宜、走关系、欺负人得利的事。"},
+    {d:"hon", rev:false, t:"孩子问的问题我不知道时，我会说「我去查一下」，而不是编。"},
+
+    // ---------- 6 责任与自省 ----------
+    {d:"own", rev:true,  red:"我把孩子交给过「矫正」「特训」机构，让他们上门带走。", t:"我考虑过、或者已经把孩子交给「行为矫正」「特训」机构，让他们上门强制带走。"},
+    {d:"own", rev:true,  t:"孩子一出问题，我第一反应是找他的错，而不是先看我做了什么。"},
+    {d:"own", rev:false, t:"我愿意为孩子的问题去学习、去咨询、去改自己，而不只是要求孩子改。"},
+    {d:"own", rev:true,  t:"我把管教交给学校、机构或者老人，觉得花了钱就有人替我管。"},
+    {d:"own", rev:false, t:"我会定期回想：这半年我在哪些地方伤过他。"},
+    {d:"own", rev:true,  red:"我认同「孩子不打不成器」「打是亲骂是爱」。", t:"我认同「孩子不打不成器」「打是亲骂是爱」。"},
+    {d:"own", rev:false, t:"我知道我父母的哪些做法伤过我，并且刻意不去重复。"},
+    {d:"own", rev:true,  t:"我因为怕麻烦、怕丢脸，隐瞒过孩子的真实状况（心理问题、被欺凌、被伤害）。"},
+    {d:"own", rev:true,  red:"家里有家暴、酗酒、赌博或长期冷战，我认为「孩子小，不懂」。", t:"家里有家暴、酗酒、赌博或者长期冷战，我认为「孩子小，不懂」。"},
+    {d:"own", rev:false, t:"别人（老师、亲戚、甚至孩子）指出我的问题时，我会先听完，而不是立刻反驳。"}
+  ];
+
+  var OPTS = ["完全不是","不太是","说不清","比较是","完全是"];
+
+  var SAY = {
+    A:"看起来很像一个合格的父母——前提是你对自己足够诚实。这里面每一题都有更难看的答法，你没有选。",
+    B:"大体合格。但有几处缺口，你的孩子会记很久；他现在不说，不代表他没记。",
+    C:"及格线附近。这个分数段的孩子，通常已经在学着不跟你说真话了——不是叛逆，是算过成本。",
+    D:"不合格。不是因为你坏，是因为你还没算过这些事的代价。它们不体现在今天的争吵里，体现在二十年后他愿不愿意回家过年。",
+    E:"严重不合格。这里面有些东西，孩子会用一生去处理，而你多半不会知道是哪一件。"
+  };
+
+  var DIM_TXT = {
+    emo:{
+      low:"你在家里用音量、摔东西、辱骂来解决问题。孩子学到的不是道理，是「谁凶谁赢」。",
+      mid:"大多数时候你能压住，但关键时刻会失控——而孩子记住的，恰恰是那几次。",
+      high:"你在情绪上是个相对安全的成年人。这比你说过的所有道理都有用。"
+    },
+    talk:{
+      low:"孩子跟你说话的成本太高了。他早晚会学会一件事：不说最省事。",
+      mid:"你会听，但常常听到一半就开始指导。孩子要的往往不是方案，是有人站在他这边听三分钟。",
+      high:"孩子愿意跟你说真话。这是最难建立、也最容易一次毁掉的东西。"
+    },
+    line:{
+      low:"你把「了解孩子」和「占有孩子」当成了同一件事。被翻过的东西，他不会再放回原处。",
+      mid:"大方向上有边界感，但仍有几处默认「我是家长所以可以」。孩子对这些特别敏感。",
+      high:"你分得清关心和侵入。孩子在你家有一块属于自己的地方，这很奢侈。"
+    },
+    resp:{
+      low:"孩子在你这里不是一个人，是一个项目。项目出问题要修，人出问题要问为什么。",
+      mid:"你嘴上尊重他，实际还在替他做决定。他会照做，然后慢慢不再告诉你他在想什么。",
+      high:"你把他当独立的人看。这种孩子长大后，遇事第一反应是回家商量，而不是瞒着。"
+    },
+    hon:{
+      low:"你教的和你做的不是一套。孩子不会听你的，他会学你。",
+      mid:"原则上有要求，但你自己时常破例。规矩一旦可以随心情改，就不再是规矩。",
+      high:"你说的和你做的基本对得上。孩子对「可信」这件事的第一印象，来自你。"
+    },
+    own:{
+      low:"问题永远在孩子身上。这套逻辑一旦成立，你就会一直需要更硬的手段——包括把他交给别人。",
+      mid:"你会反省，但通常在事情闹大之后。日常的小裂缝，你倾向于让它过去。",
+      high:"你把他当镜子，而不是当病灶。这是六个维度里最难的一项，多数人卡在这里。"
+    }
+  };
+
+  var TODO = {
+    emo:"下次火起来时，做一件具体的事：离开房间 5 分钟。回来第一句话只说事实，不说评价——「作业没写」而不是「你又懒又废」。",
+    talk:"每天固定 15 分钟，手机放远一点，只问三个问题：今天有什么事？你怎么想？需要我做什么？然后闭嘴听。",
+    line:"这周做一件最小的事：进他房间敲门，等他说「进」。不为了什么，只是让他知道门是有用的。",
+    resp:"找一件你一直在替他做的事，交还给他，包括让他自己做砸一次。你在旁边看着，不出手。",
+    hon:"当着孩子的面认一次错，说清三件事：我做了什么、错在哪、下次怎么改。不要加「但是你也有问题」。",
+    own:"写下来：这半年让你最不舒服的三次冲突，每次先写「我做了什么」，再写「他做了什么」。顺序不能反。"
+  };
+
+  var state = {idx:0, ans:{}};
+  var lastResult = null;
+
+  // ---------- 工具 ----------
+  function $(s){ return document.querySelector(s); }
+  function els(s, root){ return Array.prototype.slice.call((root || document).querySelectorAll(s)); }
+  function show(id){
+    els(".screen").forEach(function(el){ el.classList.remove("active"); });
+    $(id).classList.add("active");
+    window.scrollTo({top:0,behavior:"instant"});
+  }
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return null;
+      var o = JSON.parse(raw);
+      if(!o || !o.ans) return null;
+      return o;
+    }catch(e){ return null; }
+  }
+  function save(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  // ---------- 渲染答题 ----------
+  function renderSection(){
+    var dim = DIMS[state.idx];
+    var start = state.idx * 10;
+    $("#qbar-t").innerHTML = "第 " + (state.idx+1) + " 部分<span> · " + dim.name + "</span>";
+    $("#qfill").style.width = (state.idx / DIMS.length * 100) + "%";
+
+    var html = "";
+    for(var i=0;i<10;i++){
+      var qi = start + i;
+      var q = QS[qi];
+      var cur = state.ans[qi];
+      html += '<div class="q' + (cur !== undefined ? " answered" : "") + '" data-q="' + qi + '">';
+      html += '<div class="qt"><i>' + (qi+1) + ".</i>" + q.t + "</div><div class=\"opts\">";
+      for(var v=0; v<5; v++){
+        html += '<div class="opt' + (cur === v ? " sel" : "") + '" data-v="' + v + '">' + OPTS[v] + "</div>";
+      }
+      html += "</div></div>";
+    }
+    $("#qlist").innerHTML = html;
+
+    els("#qlist .opt").forEach(function(el){
+      el.addEventListener("click", function(){
+        var box = el.closest(".q");
+        var qi = parseInt(box.getAttribute("data-q"),10);
+        var v = parseInt(el.getAttribute("data-v"),10);
+        state.ans[qi] = v;
+        els(".opt", box).forEach(function(o){ o.classList.remove("sel"); });
+        el.classList.add("sel");
+        box.classList.add("answered");
+        save();
+        updateNav();
+      });
+    });
+
+    $("#btn-prev").textContent = state.idx === 0 ? "返回首页" : "上一部分";
+    $("#btn-next").textContent = state.idx === DIMS.length - 1 ? "看结果" : "下一部分";
+    updateNav();
+  }
+  function elsIn(sel, root){ return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+
+  function sectionDone(){
+    for(var i=state.idx*10; i<state.idx*10+10; i++){
+      if(state.ans[i] === undefined) return false;
+    }
+    return true;
+  }
+  function updateNav(){
+    var ok = sectionDone();
+    $("#btn-next").disabled = !ok;
+    $("#hint").textContent = ok ? "都选完了，可以继续。" : "把这一部分的 10 题都选完，才能继续。";
+  }
+
+  // ---------- 计分 ----------
+  function compute(){
+    var dimScores = {};
+    DIMS.forEach(function(d){ dimScores[d.id] = {got:0, max:0}; });
+    var reds = [];
+    var total = 0, max = 0;
+
+    QS.forEach(function(q, i){
+      var v = state.ans[i];
+      if(v === undefined) v = 2;
+      var s = q.rev ? (4 - v) : v;
+      dimScores[q.d].got += s;
+      dimScores[q.d].max += 4;
+      total += s; max += 4;
+      if(q.red && q.rev && v >= 3) reds.push(q.red);
+    });
+
+    var pct = Math.round(total / max * 100);
+    var dims = DIMS.map(function(d){
+      return {id:d.id, name:d.name, pct: Math.round(dimScores[d.id].got / dimScores[d.id].max * 100)};
+    });
+    return {pct:pct, dims:dims, reds:reds};
+  }
+
+  function level(pct){
+    if(pct >= 85) return {k:"A", name:"看起来合格"};
+    if(pct >= 70) return {k:"B", name:"大体合格"};
+    if(pct >= 55) return {k:"C", name:"及格线附近"};
+    if(pct >= 40) return {k:"D", name:"不合格"};
+    return {k:"E", name:"严重不合格"};
+  }
+
+  function renderResult(){
+    var r = compute();
+    lastResult = r;
+    var lv = level(r.pct);
+
+    $("#score-num").textContent = r.pct;
+    $("#lv-text").textContent = lv.name;
+
+    var say = SAY[lv.k];
+    if(r.reds.length){
+      say = "总分" + r.pct + "不作数——你触发了 " + r.reds.length + " 条红线。" + say;
+    }
+    $("#score-say").textContent = say;
+    $("#scorebox").className = "scorebox" + (r.reds.length ? " red" : "");
+
+    // 红线
+    if(r.reds.length){
+      var h = '<div class="redline"><h3>红线项 · ' + r.reds.length + " 条</h3><ul>";
+      r.reds.forEach(function(t){ h += "<li>" + t + "</li>"; });
+      h += '</ul><p style="margin:12px 0 0;font-size:13.5px;color:#8a5a51;line-height:1.8">这些不是"扣分"，是另外一套评价。它们在法律上未必构成什么，但在孩子那里基本没有挽回的余地：暴力、遗弃威胁、羞辱、把孩子交出去、把家里的问题推给他。哪怕只有一条，也建议你把它当成需要立刻处理的事，而不是一个分数。</p></div>';
+      $("#redbox").innerHTML = h;
+    } else {
+      $("#redbox").innerHTML = "";
+    }
+
+    // 条形
+    var bh = "";
+    r.dims.forEach(function(d){
+      var cls = d.pct >= 75 ? "lvl-ok" : (d.pct >= 50 ? "lvl-mid" : "lvl-low");
+      bh += '<div class="bar"><div class="bh"><b>' + d.name + "</b><em>" + d.pct + " 分</em></div>";
+      bh += '<div class="bt"><div class="bf ' + cls + '" data-w="' + d.pct + '"></div></div></div>';
+    });
+    $("#bars").innerHTML = bh;
+    setTimeout(function(){
+      els("#bars .bf").forEach(function(el){ el.style.width = el.getAttribute("data-w") + "%"; });
+    }, 60);
+
+    // 逐项
+    var fh = "";
+    r.dims.forEach(function(d){
+      var band = d.pct >= 75 ? "high" : (d.pct >= 50 ? "mid" : "low");
+      var label = band === "high" ? "较稳" : (band === "mid" ? "有缺口" : "明显不足");
+      fh += '<div class="dimfb"><h4>' + d.name + '<span>' + d.pct + " 分 · " + label + "</span></h4>";
+      fh += "<p>" + DIM_TXT[d.id][band] + "</p></div>";
+    });
+    $("#dimfbs").innerHTML = fh;
+
+    // 建议
+    var sorted = r.dims.slice().sort(function(a,b){ return a.pct - b.pct; });
+    var th = '<h3>从这两处下手，比全面改造有用</h3><ol>';
+    th += "<li><b>" + sorted[0].name + "（" + sorted[0].pct + " 分）</b><br>" + TODO[sorted[0].id] + "</li>";
+    th += "<li><b>" + sorted[1].name + "（" + sorted[1].pct + " 分）</b><br>" + TODO[sorted[1].id] + "</li>";
+    if(r.reds.length){
+      th += "<li><b>先处理红线项</b><br>上面列出的每一条，都值得单独拿出来处理：如果是暴力，就先保证不再发生；如果是把孩子交出去了，就先弄清楚他现在在哪儿、谁在管他。这一条排在所有方法之前。</li>";
+    } else {
+      th += "<li><b>把这份答案保存好，一年后再答一次</b><br>分数变没变不重要，重要的是你还记不记得当时哪一题最难选。</li>";
+    }
+    th += "</ol>";
+    $("#todo").innerHTML = th;
+
+    show("#scr-result");
+  }
+
+  // ---------- 事件 ----------
+  $("#btn-start").addEventListener("click", function(){
+    state = {idx:0, ans:{}};
+    save();
+    renderSection();
+    show("#scr-quiz");
+  });
+
+  $("#btn-next").addEventListener("click", function(){
+    if(!sectionDone()) return;
+    if(state.idx === DIMS.length - 1){
+      $("#qfill").style.width = "100%";
+      save();
+      renderResult();
+    } else {
+      state.idx++;
+      save();
+      renderSection();
+      window.scrollTo({top:0,behavior:"instant"});
+    }
+  });
+
+  $("#btn-prev").addEventListener("click", function(){
+    if(state.idx === 0){ show("#scr-intro"); checkResume(); return; }
+    state.idx--;
+    save();
+    renderSection();
+    window.scrollTo({top:0,behavior:"instant"});
+  });
+
+  $("#btn-quit").addEventListener("click", function(){
+    save();
+    show("#scr-intro");
+    checkResume();
+  });
+
+  $("#btn-again").addEventListener("click", function(){
+    state = {idx:0, ans:{}};
+    save();
+    renderSection();
+    show("#scr-quiz");
+  });
+
+  $("#btn-copy").addEventListener("click", function(){
+    if(!lastResult) return;
+    var r = lastResult, lv = level(r.pct);
+    var t = "【你是一个合格的父母吗？· 自测结果】\n";
+    t += "总分：" + r.pct + "/100（" + lv.name + "）\n";
+    r.dims.forEach(function(d){ t += "· " + d.name + "：" + d.pct + "\n"; });
+    if(r.reds.length){
+      t += "\n红线项 " + r.reds.length + " 条：\n";
+      r.reds.forEach(function(x){ t += "- " + x + "\n"; });
+    }
+    t += "\n（60 题行为自测，非心理诊断）";
+    var ta = document.createElement("textarea");
+    ta.value = t;
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+    var btn = this;
+    btn.textContent = "已复制";
+    setTimeout(function(){ btn.textContent = "复制结果文本"; }, 1600);
+  });
+
+  $("#btn-print").addEventListener("click", function(){ window.print(); });
+
+  function checkResume(){
+    var o = load();
+    var line = $("#resume-line");
+    if(o && o.ans && Object.keys(o.ans).length){
+      line.style.display = "block";
+    } else {
+      line.style.display = "none";
+    }
+  }
+
+  $("#btn-resume").addEventListener("click", function(e){
+    e.preventDefault();
+    var o = load();
+    if(!o) return;
+    state = o;
+    if(typeof state.idx !== "number") state.idx = 0;
+    // 回到第一个没答完的部分
+    for(var i=0;i<DIMS.length;i++){
+      var done = true;
+      for(var k=i*10;k<i*10+10;k++){ if(state.ans[k] === undefined){ done = false; break; } }
+      if(!done){ state.idx = i; break; }
+    }
+    renderSection();
+    show("#scr-quiz");
+  });
+
+  $("#btn-reset").addEventListener("click", function(e){
+    e.preventDefault();
+    try{ localStorage.removeItem(STORE_KEY); }catch(err){}
+    state = {idx:0, ans:{}};
+    $("#resume-line").style.display = "none";
+  });
+
+  checkResume();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "你是一个合格的父母吗？60 题自测",
+  "description": "60 道行为题，6 个维度：情绪、倾听、边界、尊重、诚实、自省。不联网、不上传，答案只保存在本机浏览器。",
+  "inLanguage": "zh-CN",
+  "url": "https://dujeongil-galaxy.github.io/internet-addiction-camps/am-i-a-good-parent/",
+  "isPartOf": { "@type": "WebSite", "name": "双休购 ShuangxiuGo", "url": "https://dujeongil-galaxy.github.io/internet-addiction-camps/" },
+  "publisher": { "@type": "Organization", "name": "双休购 ShuangxiuGo" }
+}
+</script>
+</body>
+</html>

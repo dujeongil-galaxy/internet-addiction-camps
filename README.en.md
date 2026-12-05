@@ -12,6 +12,11 @@ Not a story about a born monster, but a chain: **forced admission → cut off fr
 
 The stance is stated plainly: this is a record, not a defence. No violent methods are provided and the case is not glamourised.
 
+## Self-test page and recommendation card
+
+- 60-question self-test: https://dujeongil-galaxy.github.io/internet-addiction-camps/am-i-a-good-parent/ — ten behaviour questions in each of six dimensions, answers kept only in the browser. The questions are Chinese only for now: translating them would change their weight, so no other language versions yet. The page has a Source button.
+- Recommendation card: the home page carries a card for Breakout 13 (Steam App 2095300), not just a bare link. It is a 2023 full-motion-video interactive narrative game by ALT Lab, adapted from real events. Why: this record is written after the fact, while the game lets you make a choice from inside and breaks "for your own good" into procedures.
+
 ## Sections
 
 | Section | Content |
@@ -33,12 +38,18 @@ Ships with `robots.txt`, `sitemap.xml`, `canonical`, `og:*`, and `Article` + `FA
 ## Files
 
 ```
-index.html     self-contained page (inline CSS, timeline, JSON-LD)
-favicon.svg    site icon
-robots.txt     crawlable, points to the sitemap
-sitemap.xml    single-URL sitemap
-.nojekyll      disable Jekyll on GitHub Pages
-README*.md     Chinese / English / Japanese / Korean
+index.html                      Chinese source page (inline CSS, timeline, JSON-LD)
+am-i-a-good-parent/index.html   60-question self-test (Chinese only, Source button)
+en/ ja/ ko/                     four-language static pages (built by i18n_build.py)
+scripts/i18n-data.tsv           four-language dictionary
+scripts/i18n_build.py           static page builder
+scripts/verify_i18n.py          i18n verification + fault injection
+scripts/verify-extras.py        self-test / card verification + fault injection
+favicon.svg                     site icon
+robots.txt                      crawlable, points to the sitemap
+sitemap.xml                     sitemap
+.nojekyll                       disable Jekyll on GitHub Pages
+README*.md                      Chinese / English / Japanese / Korean
 ```
 
 ## Sources and disclaimer

@@ -122,6 +122,20 @@
   .friends li{margin:8px 0}
   .friends a{color:#059669;text-decoration:none;font-weight:500}
   .friends span{color:#94a3b8}
+  .pick{margin:40px 0 8px}
+  .pick-head{font-size:13px;letter-spacing:.08em;color:var(--mut);margin-bottom:14px}
+  .pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .pick-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;color:var(--ink);text-decoration:none;transition:.2s;overflow:hidden}
+  .pick-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .pick-tag{display:inline-block;font-size:11px;letter-spacing:.12em;color:var(--accent);border:1px solid var(--accent);border-radius:2px;padding:2px 8px;margin-bottom:14px}
+  .pick-card h3{margin:0 0 10px;font-size:19px;line-height:1.4}
+  .pick-card p{margin:0 0 10px;font-size:14px;color:var(--ink2);line-height:1.8}
+  .pick-card .why{font-size:13.5px;color:#555;padding-top:10px;border-top:1px dashed var(--line)}
+  .pick-cta{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--accent)}
+  .game-cover{float:right;width:74px;height:96px;margin:-4px -4px 8px 12px;background:var(--ink);color:#f3e8dc;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:2px}
+  .game-cover b{font-size:38px;line-height:1;font-weight:800;letter-spacing:-2px}
+  .game-cover small{font-size:9px;letter-spacing:.24em;margin-top:6px;color:#c8a27a}
+  @media(max-width:640px){.pick-grid{grid-template-columns:1fr}}
   /* i18n-bar: 四语切换 + 源码入口（注入生成器管理，勿手改） */
   .i18n-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:16px;font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
   .i18n-bar a{display:inline-block;padding:4px 9px;border:1px solid var(--line,#e2ded6);border-radius:999px;background:var(--card,#fff);color:var(--ink2,#555);font-size:12px;line-height:1.5;text-decoration:none}
@@ -224,6 +238,26 @@
     <li><b>After she came home, no one was there to catch her.</b>Everything she built up inside the institution went untreated at home; she was only told to "be obedient."</li>
   </ul>
   <p>The real lesson of this case is not "the child was too bad," but:<b>When a family welds shut every exit, the one that remains will be violence.</b></p>
+
+  <section class="pick" id="pick" aria-label="Related">
+    <div class="pick-head">Further reading · two things you can do yourself</div>
+    <div class="pick-grid">
+      <a class="pick-card" href="am-i-a-good-parent/">
+        <span class="pick-tag">60-question self-test</span>
+        <h3>Are you a good parent?</h3>
+        <p>The law will not stop you from having children because you failed this. Neither does this quiz issue a certificate; it only puts what you actually did last week in front of you. The questions are available in Chinese only for now — translating them would change their weight. No network, no upload.</p>
+        <span class="pick-cta">Start the self-test →</span>
+      </a>
+      <a class="pick-card" href="https://store.steampowered.com/app/2095300/13/?l=schinese" target="_blank" rel="noopener">
+        <span class="pick-tag">Steam pick</span>
+        <span class="game-cover" aria-hidden="true"><b>13</b><small>ROOM</small></span>
+        <h3>Breakout 13</h3>
+        <p>A full-motion-video interactive narrative game released by ALT Lab in 2023, adapted from real events: a game-loving teenager is sent to an internet addiction centre and must choose his way through confinement, corporal punishment, mutual denunciation and electroshock therapy.</p>
+        <p class="why">Why recommend it: this record is written after the fact; the game lets you make a choice from inside. It breaks "for your own good" down into procedures, so you understand that the parent self-test asks not whether you love your child, but what you actually did last week.</p>
+        <span class="pick-cta">See it on Steam →</span>
+      </a>
+    </div>
+  </section>
 
   <h2 class="sec"><span class="num">07</span>FAQ</h2>
   <div class="faq">

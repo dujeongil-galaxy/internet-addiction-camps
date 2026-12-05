@@ -12,6 +12,11 @@
 
 입장은 분명히 적었습니다. 이것은 기록이지 변호가 아닙니다. 폭력의 방법은 쓰지 않고 사건을 미화하지도 않습니다.
 
+## 자기 점검 페이지와 추천 카드
+
+- 60문항 자기 점검: https://dujeongil-galaxy.github.io/internet-addiction-camps/am-i-a-good-parent/ — 여섯 영역에 각 10문항, 모두 행동을 묻는 문항입니다. 답은 브라우저에만 저장됩니다. 문항은 당분간 중국어로만 제공합니다. 번역하면 문장의 무게가 달라지기 때문에 다른 언어판은 아직 만들지 않았습니다. 페이지에 소스 버튼이 있습니다.
+- 추천 카드: 홈 페이지에 「브레이크아웃 13」(Steam App 2095300) 카드를 걸었습니다. 단순한 링크가 아닙니다. ALT Lab이 2023년에 출시한 풀 모션 비디오 인터랙티브 내러티브 게임으로, 실제 사건을 바탕으로 합니다. 추천 이유: 이 기록은 사건 이후에 쓰였지만, 게임에서는 안에 있는 입장에서 선택할 수 있고 '네 잘해주려는 거야'가 절차로 분해됩니다.
+
 ## 구성
 
 | 장 | 내용 |
@@ -33,12 +38,18 @@
 ## 파일 구조
 
 ```
-index.html     단일 파일 자체 완결(인라인 CSS, 타임라인, JSON-LD)
-favicon.svg    사이트 아이콘
-robots.txt     크롤링 허용 및 sitemap 지정
-sitemap.xml    1페이지 사이트맵
-.nojekyll      GitHub Pages의 Jekyll 처리 비활성화
-README*.md     중·영·일·한 4개 언어
+index.html                      중국어 원본 페이지(인라인 CSS, 타임라인, JSON-LD)
+am-i-a-good-parent/index.html   60문항 자기 점검(중국어만, 소스 버튼 포함)
+en/ ja/ ko/                     4개 언어 정적 페이지(i18n_build.py 생성)
+scripts/i18n-data.tsv           4개 언어 사전
+scripts/i18n_build.py           정적 페이지 생성기
+scripts/verify_i18n.py          4개 언어 검증 및 결함 주입
+scripts/verify-extras.py        자기 점검·카드 검증 및 결함 주입
+favicon.svg                     사이트 아이콘
+robots.txt                      크롤링 허용 및 sitemap 지정
+sitemap.xml                     사이트맵
+.nojekyll                       GitHub Pages의 Jekyll 처리 비활성화
+README*.md                      중·영·일·한 4개 언어
 ```
 
 ## 출처와 면책

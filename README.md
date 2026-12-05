@@ -12,6 +12,11 @@
 
 立场写得很明确：这是一份记录，不是辩护。不提供任何暴力方法，也不美化案件。
 
+## 自测页与推荐卡
+
+- 60 题自测：https://dujeongil-galaxy.github.io/internet-addiction-camps/am-i-a-good-parent/ —— 六个维度各 10 题，全是行为题，答案只存在本机浏览器。题目暂只提供中文版：翻译会改掉问题的分量，所以先不做多语言。页面带源码按钮。
+- 推荐卡：主页挂《飞越13号房》（Steam App 2095300）推荐卡，不是纯链接。它是 ALT Lab 2023 年发行的全动态影像互动叙事游戏，改编自真实事件。推荐理由：这份记录写的是事发之后，游戏让你从里面做一次选择，把"为你好"拆成一道道流程。
+
 ## 页面结构
 
 | 章节 | 内容 |
@@ -33,12 +38,18 @@
 ## 文件结构
 
 ```
-index.html     单文件自包含页面（内联 CSS、时间线、JSON-LD）
-favicon.svg    站点图标
-robots.txt     允许收录并指向 sitemap
-sitemap.xml    单页站点地图
-.nojekyll      关闭 GitHub Pages 的 Jekyll 处理
-README*.md     中 / 英 / 日 / 韩 四语说明
+index.html                     中文源页（内联 CSS、时间线、JSON-LD）
+am-i-a-good-parent/index.html  60 题自测页（仅中文，带源码按钮）
+en/ ja/ ko/                    四语静态页（i18n_build.py 生成）
+scripts/i18n-data.tsv          四语字典
+scripts/i18n_build.py          静态页生成器
+scripts/verify_i18n.py         四语校验 + 故障注入
+scripts/verify-extras.py       自测页 / 推荐卡校验 + 故障注入
+favicon.svg                    站点图标
+robots.txt                     允许收录并指向 sitemap
+sitemap.xml                    站点地图
+.nojekyll                      关闭 GitHub Pages 的 Jekyll 处理
+README*.md                     中 / 英 / 日 / 韩 四语说明
 ```
 
 ## 资料来源与免责

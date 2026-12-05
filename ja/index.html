@@ -122,6 +122,20 @@
   .friends li{margin:8px 0}
   .friends a{color:#059669;text-decoration:none;font-weight:500}
   .friends span{color:#94a3b8}
+  .pick{margin:40px 0 8px}
+  .pick-head{font-size:13px;letter-spacing:.08em;color:var(--mut);margin-bottom:14px}
+  .pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .pick-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px;color:var(--ink);text-decoration:none;transition:.2s;overflow:hidden}
+  .pick-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .pick-tag{display:inline-block;font-size:11px;letter-spacing:.12em;color:var(--accent);border:1px solid var(--accent);border-radius:2px;padding:2px 8px;margin-bottom:14px}
+  .pick-card h3{margin:0 0 10px;font-size:19px;line-height:1.4}
+  .pick-card p{margin:0 0 10px;font-size:14px;color:var(--ink2);line-height:1.8}
+  .pick-card .why{font-size:13.5px;color:#555;padding-top:10px;border-top:1px dashed var(--line)}
+  .pick-cta{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--accent)}
+  .game-cover{float:right;width:74px;height:96px;margin:-4px -4px 8px 12px;background:var(--ink);color:#f3e8dc;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:2px}
+  .game-cover b{font-size:38px;line-height:1;font-weight:800;letter-spacing:-2px}
+  .game-cover small{font-size:9px;letter-spacing:.24em;margin-top:6px;color:#c8a27a}
+  @media(max-width:640px){.pick-grid{grid-template-columns:1fr}}
   /* i18n-bar: 四语切换 + 源码入口（注入生成器管理，勿手改） */
   .i18n-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:16px;font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
   .i18n-bar a{display:inline-block;padding:4px 9px;border:1px solid var(--line,#e2ded6);border-radius:999px;background:var(--card,#fff);color:var(--ink2,#555);font-size:12px;line-height:1.5;text-decoration:none}
@@ -224,6 +238,26 @@
     <li><b>家に戻った後、彼女を受け止める者はいなかった。</b>機関の中で溜め込んだものは、帰宅後どこでも扱われず、「言うことを聞け」と言われるだけだった。</li>
   </ul>
   <p>この事件の本当の教訓は「この子が悪すぎた」ではなく、次である：<b>家庭がすべての出口を溶接して塞いだとき、残る出口は必ず暴力になる。</b></p>
+
+  <section class="pick" id="pick" aria-label="Related">
+    <div class="pick-head">関連資料 · 自分で試せる二つのもの</div>
+    <div class="pick-grid">
+      <a class="pick-card" href="am-i-a-good-parent/">
+        <span class="pick-tag">60問セルフテスト</span>
+        <h3>あなたは良い親ですか？</h3>
+        <p>このテストに落ちたからといって、法律が子どもを持つことを禁じるわけではありません。証明書も出しません。先週あなたが実際に何をしたかだけを目の前に置きます。問題は当面中国語のみです。翻訳すると言葉の重みが変わるからです。通信もアップロードもありません。</p>
+        <span class="pick-cta">セルフテストを始める →</span>
+      </a>
+      <a class="pick-card" href="https://store.steampowered.com/app/2095300/13/?l=schinese" target="_blank" rel="noopener">
+        <span class="pick-tag">Steam おすすめ</span>
+        <span class="game-cover" aria-hidden="true"><b>13</b><small>ROOM</small></span>
+        <h3>ブレイクアウト13</h3>
+        <p>ALT Lab が2023年に発売したフルモーションビデオ形式のインタラクティブ叙事ゲーム。実話を題材に、ゲーム好きの少年が「ネット依存矯正施設」に送られ、隔離、体罰、相互告発、電気ショック療法の中で選択を迫られます。</p>
+        <p class="why">おすすめする理由：この記録は事件のあとから書かれていますが、ゲームでは中にいる立場で選択できます。「あなたのためだから」が手続きに分解されることで、親のセルフテストが問うているのは子どもを愛しているかどうかではなく、先週実際に何をしたかと分かります。</p>
+        <span class="pick-cta">Steam で見る →</span>
+      </a>
+    </div>
+  </section>
 
   <h2 class="sec"><span class="num">07</span>よくある質問</h2>
   <div class="faq">
