@@ -63,25 +63,3 @@ README*.md                     中 / 英 / 日 / 韩 四语说明
 
 内容可自由转载，转载请注明来源链接。
 
-<!-- FLN:START -->
-## 友链
-
-同一账号下的其他项目，内容各自独立，按兴趣自取：
-
-- [12321 投诉骚扰电话指南](https://dujeongil-galaxy.github.io/12321-complaint-guide/)
-- [Git 与 GitHub 中文教程](https://github.com/dujeongil-galaxy/git-github-tutorial)
-- [隧道火灾逃生模拟](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
-- [隧道火灾逃生指南](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
-- [Q 宠游戏收藏](https://qpetlover.cn/QPetGamesWeb/)
-- [投资理财五个公式](https://github.com/dujeongil-galaxy/investment-formulas)
-- [两起恶性事件记录](https://dujeongil-galaxy.github.io/jp-attacks/)
-- [关于疼痛的观察笔记](https://dujeongil-galaxy.github.io/crab-pain/)
-- [哈韩的一个理由](https://dujeongil-galaxy.github.io/why-i-like-korea/)
-- [双休购 · 查公司双休评级](https://dujeongil-galaxy.github.io/shuangxiugou/)
-- [成都地铁 16 年](https://dujeongil-galaxy.github.io/chengdu-metro-16-years/)
-- [车载 ETC 与 NOA 收费对比](https://dujeongil-galaxy.github.io/etc-fee-comparison/)
-- [站点首页](https://dujeongil-galaxy.github.io/)
-- [婚恋数据溯源核查](https://dujeongil-galaxy.github.io/dating-data-factcheck/)
-- [莆田系医院名单](https://dujeongil-galaxy.github.io/putian-hospital-list/)
-
-<!-- FLN:END -->
