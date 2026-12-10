@@ -125,10 +125,11 @@ def main():
             raise SystemExit('injection target missing: ' + old[:40])
         obj[lang] = obj[lang].replace(old, new, 1)
 
-    inject('en source button removed', lambda o: edit(o, 'en', 'href="%s"' % REPO, 'href="https://example.com/"'))
+    # 站长 2026-12-10：页脚卡片区也有源码按钮，每页两处仓库 href；故障注入必须全替换
+    inject('en source button removed', lambda o: o.__setitem__('en', o['en'].replace('href="%s"' % REPO, 'href="https://example.com/"')))
     inject('ja source label desynced', lambda o: edit(o, 'ja', '>%s</a>' % SRC['ja'], '>源码</a>'))
     inject('ko hreflang removed', lambda o: edit(o, 'ko', 'hreflang="ko"', 'hreflang="xx"'))
-    inject('zh source button removed', lambda o: edit(o, 'zh', 'href="%s"' % REPO, 'href="https://example.com/"'))
+    inject('zh source button removed', lambda o: o.__setitem__('zh', o['zh'].replace('href="%s"' % REPO, 'href="https://example.com/"')))
     inject('en generated marker removed', lambda o: edit(o, 'en', 'Do not edit by hand', 'Hand edited'))
     print('SELF-TEST %d/%d %s' % (caught, caught + len(missed), 'all injected faults detected' if not missed else 'MISSED: ' + ', '.join(missed)))
     if missed:
