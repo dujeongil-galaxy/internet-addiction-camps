@@ -70,6 +70,14 @@
   .dimcard b{display:block;font-size:14.5px;margin-bottom:4px}
   .dimcard span{font-size:13px;color:var(--mut);line-height:1.7}
 
+  .role-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+  .role-card{background:var(--card);border:1px solid var(--line);padding:16px 18px;border-radius:3px;cursor:pointer;transition:.16s}
+  .role-card:hover{border-color:var(--gold)}
+  .role-card.sel{border-color:var(--ink);background:#fbfaf6;box-shadow:inset 0 0 0 1px var(--ink)}
+  .role-card b{display:block;font-size:15px;margin-bottom:5px}
+  .role-card span{font-size:13px;color:var(--ink2);line-height:1.7}
+  .role-card .tag{display:inline-block;font-size:11px;color:var(--mut);margin-bottom:6px;letter-spacing:.08em}
+
   .series{margin:18px 0 6px}
   .series-tag{display:inline-block;font-size:12px;letter-spacing:.14em;color:var(--mut);margin-bottom:8px}
   .series-card{display:block;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
@@ -197,8 +205,23 @@
 <section class="screen active" id="scr-intro">
 
   <div class="verdict">
-    <p>心软本身不是缺点，它说明你舍不得让孩子难过。问题只在于：<b>你的体谅是建立在清晰的规矩上，还是被他的情绪牵着走</b>。这份卷子不问态度，只问你实际怎么做的。</p>
-    <p>孩子脾气大不大，很多时候不是天生的，是一次次「闹一闹就有」练出来的。<b>你今天让出去的每一步，都会变成他下次试探的起点。</b></p>
+    <p>心软本身不是缺点。问题只在于：<b>体谅是建立在清晰的规矩上，还是被情绪牵着走</b>。这份卷子不问态度，只问实际怎么做的。</p>
+    <p>脾气大不大，很多时候不是天生的，是一次次「闹一闹就有」练出来的。<b>每一次让出去的步，都会变成下一次试探的起点。</b></p>
+  </div>
+
+  <h2 class="sec"><span class="num">00</span>你以谁的身份答</h2>
+  <p class="sec-note">同一套题有两种视角：管教者看自己怎么做，被养育者看自己家里怎么对你。先选一个，题目会换成对应的说法。</p>
+  <div class="role-row" id="role-row">
+    <div class="role-card" data-role="parent">
+      <span class="tag">身份一 · 管教者</span>
+      <b>我是家长 / 正在带人</b>
+      <span>按自己过去半年实际怎么立规矩、怎么让步来答，主语是「我」。</span>
+    </div>
+    <div class="role-card" data-role="child">
+      <span class="tag">身份二 · 被养育者</span>
+      <b>我还没有孩子</b>
+      <span>按自己从小在这个家里感受到的情况来答，主语换成「我父母 / 家里长辈」，复盘原生家庭。</span>
+    </div>
   </div>
 
   <div class="series">
@@ -225,11 +248,11 @@
     <li>五个选项：<b>完全不是 / 不太是 / 说不清 / 比较是 / 完全是</b>。按<b>过去半年</b>的真实情况答，不按「我应该」答。</li>
     <li>有些题是<b>反向</b>的（描述的是失守做法），混在中间，答之前先读完整句。</li>
     <li>标了 <b>红线</b> 的题不进总分算法：只要触发，总分直接不作数——那些不是扣分项，是一票否决。</li>
-    <li>还没当父母也能做：把「孩子」换成「你将来那个孩子」，很多题你心里其实已经有答案了。</li>
+    <li>选「被养育者」视角时，题目里的「孩子」指你自己，「我」指你父母或家里长辈。</li>
   </ul>
 
   <p class="center" style="margin-top:30px">
-    <button class="btn" id="btn-start">开始 · 60 题（约 8 分钟）</button>
+    <button class="btn" id="btn-start" disabled>先选身份，再开始 · 60 题</button>
   </p>
   <p class="center muted" id="resume-line" style="display:none">
     检测到上次没做完的记录 · <a href="#" id="btn-resume" style="color:#9b2226">继续</a> ｜ <a href="#" id="btn-reset" style="color:#82868c">清空重来</a>
@@ -288,11 +311,13 @@
     <cite>—— 这份自测的基本判断</cite>
   </blockquote>
 
-  <p>边界立不住，最后往往不是孩子无法无天，而是<b>家长越来越累、情绪越来越差</b>：每一次妥协都要事后后悔，每一场哭闹都要重新谈判。清楚而稳定的拒绝，反而比心软的迁就更省力气。</p>
+  <p id="para-tired">边界立不住，最后往往不是孩子无法无天，而是<b>家长越来越累、情绪越来越差</b>：每一次妥协都要事后后悔，每一场哭闹都要重新谈判。清楚而稳定的拒绝，反而比心软的迁就更省力气。</p>
 
+  <div id="sec-switch">
   <h2 class="sec"><span class="num">06</span>换个视角再答一遍</h2>
   <p>把这 60 题原样念给你的孩子听，只把主语换一下——「我爸/我妈会……」——让他来选。你不需要他把分数说出口，你只要看他哪几题停得最久。</p>
   <p class="muted">如果两份卷子的分数差超过 20 分，那份低的才是真的。</p>
+  </div>
 
   <div class="nav" style="margin-top:26px">
     <div class="left">
@@ -328,76 +353,76 @@
   // red: 触发红线时的说明文字
   var QS = [
     // ---------- 1 规则一致性 ----------
-    {d:"rule", rev:false, t:"家里的规矩是事先说清楚的，不是我当天心情临时定的。"},
-    {d:"rule", rev:false, t:"我定的规矩，孩子做到做不到，前后标准基本一致。"},
-    {d:"rule", rev:false, t:"立规矩前我会想清楚自己能不能守，做不到的我不许。"},
-    {d:"rule", rev:false, t:"同一件事，我不会今天允许、明天又禁止。"},
-    {d:"rule", rev:false, t:"答应过的限制（玩多久、买不买），说不行就是不行。"},
-    {d:"rule", rev:false, t:"规矩被打破后，处理方式是提前说好的后果，不是我临场发火。"},
-    {d:"rule", rev:false, t:"我会定期回看哪些规矩已经名存实亡，要么改掉、要么认真执行。"},
-    {d:"rule", rev:true,  t:"规矩主要用来管孩子，我自己不受同样约束。"},
-    {d:"rule", rev:true,  t:"定好的规矩，常因为嫌麻烦、嫌闹就放过了。"},
-    {d:"rule", rev:true,  red:"家里没有一条能稳定执行的规矩，全看当天谁心软。", t:"家里没有一条能稳定执行的规矩，全看当天谁心软。"},
+    {d:"rule", rev:false, t:"家里的规矩是事先说清楚的，不是我当天心情临时定的。", tc:"家里的规矩是事先说清楚的，不是他们当天心情临时定的。"},
+    {d:"rule", rev:false, t:"我定的规矩，孩子做到做不到，前后标准基本一致。", tc:"他们定的规矩，我做到做不到，前后标准基本一致。"},
+    {d:"rule", rev:false, t:"立规矩前我会想清楚自己能不能守，做不到的我不许。", tc:"立规矩前他们会想清楚自己能不能守，做不到的不许我碰。"},
+    {d:"rule", rev:false, t:"同一件事，我不会今天允许、明天又禁止。", tc:"同一件事，他们不会今天允许、明天又禁止。"},
+    {d:"rule", rev:false, t:"答应过的限制（玩多久、买不买），说不行就是不行。", tc:"答应过的限制（玩多久、买不买），说不行就是不行。"},
+    {d:"rule", rev:false, t:"规矩被打破后，处理方式是提前说好的后果，不是我临场发火。", tc:"规矩被打破后，处理方式是提前说好的后果，不是他们临场发火。"},
+    {d:"rule", rev:false, t:"我会定期回看哪些规矩已经名存实亡，要么改掉、要么认真执行。", tc:"他们会定期回看哪些规矩已经名存实亡，要么改掉、要么认真执行。"},
+    {d:"rule", rev:true,  t:"规矩主要用来管孩子，我自己不受同样约束。", tc:"规矩主要用来管我，他们自己不受同样约束。"},
+    {d:"rule", rev:true,  t:"定好的规矩，常因为嫌麻烦、嫌闹就放过了。", tc:"定好的规矩，常因为嫌麻烦、嫌闹就被放过了。"},
+    {d:"rule", rev:true,  red:"家里没有一条能稳定执行的规矩，全看当天谁心软。", cr:"家里没有一条能稳定执行的规矩，全看当天谁心软。", t:"家里没有一条能稳定执行的规矩，全看当天谁心软。", tc:"家里没有一条能稳定执行的规矩，全看当天谁心软。"},
 
     // ---------- 2 心软退让 ----------
-    {d:"yield", rev:true,  t:"孩子一哭、一哀求、一闹，我就答应原本已经拒绝的事。"},
-    {d:"yield", rev:true,  t:"我嘴上说「最后一次」，但同样的破例已经发生很多次。"},
-    {d:"yield", rev:true,  t:"为了让他别哭、别闹，我会在商场、餐厅当众让步。"},
-    {d:"yield", rev:true,  t:"孩子发脾气之后，只要他稍软下来，我就忘了之前的约定。"},
-    {d:"yield", rev:true,  t:"我分不清「体谅他」和「被他的脾气拿捏」。"},
-    {d:"yield", rev:true,  t:"孩子拿「你不爱我了」来要挟时，我会妥协。"},
-    {d:"yield", rev:true,  t:"我担心孩子对我有意见，所以尽量不拒绝他。"},
-    {d:"yield", rev:true,  red:"孩子只要哭闹就能得到想要的东西，这一招基本次次有效。", t:"孩子只要哭闹就能得到他想要的东西，这一招基本次次有效。"},
-    {d:"yield", rev:false, t:"拒绝之后，我能接住他的难过，而不是为了让他立刻停止难过就改口。"},
-    {d:"yield", rev:false, t:"我拒绝时态度平稳，不骂他，也不被他的情绪带走。"},
+    {d:"yield", rev:true,  t:"孩子一哭、一哀求、一闹，我就答应原本已经拒绝的事。", tc:"我一哭、一哀求、一闹，他们就答应原本已经拒绝的事。"},
+    {d:"yield", rev:true,  t:"我嘴上说「最后一次」，但同样的破例已经发生很多次。", tc:"他们嘴上说「最后一次」，但同样的破例已经发生很多次。"},
+    {d:"yield", rev:true,  t:"为了让他别哭、别闹，我会在商场、餐厅当众让步。", tc:"为了让我别哭、别闹，他们会在商场、餐厅当众让步。"},
+    {d:"yield", rev:true,  t:"孩子发脾气之后，只要他稍软下来，我就忘了之前的约定。", tc:"我发脾气之后，只要我稍软下来，他们就忘了之前的约定。"},
+    {d:"yield", rev:true,  t:"我分不清「体谅他」和「被他的脾气拿捏」。", tc:"他们分不清「体谅我」和「被我的脾气拿捏」。"},
+    {d:"yield", rev:true,  t:"孩子拿「你不爱我了」来要挟时，我会妥协。", tc:"我拿「你不爱我了」来要挟时，他们会妥协。"},
+    {d:"yield", rev:true,  t:"我担心孩子对我有意见，所以尽量不拒绝他。", tc:"他们担心我对他们有意见，所以尽量不拒绝我。"},
+    {d:"yield", rev:true,  red:"孩子只要哭闹就能得到想要的东西，这一招基本次次有效。", cr:"我只要哭闹就能得到想要的东西，这一招基本次次有效。", t:"孩子只要哭闹就能得到他想要的东西，这一招基本次次有效。", tc:"我只要哭闹就能得到他想要的东西，这一招基本次次有效。"},
+    {d:"yield", rev:false, t:"拒绝之后，我能接住他的难过，而不是为了让他立刻停止难过就改口。", tc:"拒绝之后，他们能接住我的难过，而不是为了让我立刻停止难过就改口。"},
+    {d:"yield", rev:false, t:"我拒绝时态度平稳，不骂他，也不被他的情绪带走。", tc:"他们拒绝时态度平稳，不骂我，也不被我的情绪带走。"},
 
     // ---------- 3 物质与情绪补偿 ----------
-    {d:"bribe", rev:true,  t:"孩子闹完，我常用买东西、给钱、点外卖来哄。"},
-    {d:"bribe", rev:true,  t:"我用奖励换他安静，而不是先把道理和边界讲清楚。"},
-    {d:"bribe", rev:true,  t:"孩子撒泼达成目的后，我事后没有补回这个边界。"},
-    {d:"bribe", rev:true,  t:"我觉得「给他花钱」就算尽到了管教责任。"},
-    {d:"bribe", rev:true,  t:"规矩让步和物质补偿搅在一起，我自己也说不清用了哪一种。"},
-    {d:"bribe", rev:true,  t:"我怕孩子觉得我抠门，所以宁愿多给东西。"},
-    {d:"bribe", rev:true,  t:"孩子要的东西，常在他没付出任何努力的情况下就满足。"},
-    {d:"bribe", rev:true,  t:"我用钱或东西堵住他的抱怨和情绪。"},
-    {d:"bribe", rev:true,  red:"我长期用给钱、买东西来代替陪伴和立规矩。", t:"我长期用给钱、买东西来代替陪伴和立规矩。"},
-    {d:"bribe", rev:false, t:"物质奖励和日常需求分得开，不是用来压情绪的。"},
+    {d:"bribe", rev:true,  t:"孩子闹完，我常用买东西、给钱、点外卖来哄。", tc:"我闹完，他们常用买东西、给钱、点外卖来哄。"},
+    {d:"bribe", rev:true,  t:"我用奖励换他安静，而不是先把道理和边界讲清楚。", tc:"他们用奖励换我安静，而不是先把道理和边界讲清楚。"},
+    {d:"bribe", rev:true,  t:"孩子撒泼达成目的后，我事后没有补回这个边界。", tc:"我撒泼达成目的后，他们事后没有补回这个边界。"},
+    {d:"bribe", rev:true,  t:"我觉得「给他花钱」就算尽到了管教责任。", tc:"他们觉得「给我花钱」就算尽到了管教责任。"},
+    {d:"bribe", rev:true,  t:"规矩让步和物质补偿搅在一起，我自己也说不清用了哪一种。", tc:"规矩让步和物质补偿搅在一起，他们自己也说不清用了哪一种。"},
+    {d:"bribe", rev:true,  t:"我怕孩子觉得我抠门，所以宁愿多给东西。", tc:"他们怕我觉得他们抠门，所以宁愿多给东西。"},
+    {d:"bribe", rev:true,  t:"孩子要的东西，常在他没付出任何努力的情况下就满足。", tc:"我要的东西，常在我没付出任何努力的情况下就满足。"},
+    {d:"bribe", rev:true,  t:"我用钱或东西堵住他的抱怨和情绪。", tc:"他们用钱或东西堵住我的抱怨和情绪。"},
+    {d:"bribe", rev:true,  red:"我长期用给钱、买东西来代替陪伴和立规矩。", cr:"他们长期用给钱、买东西来代替陪伴和立规矩。", t:"我长期用给钱、买东西来代替陪伴和立规矩。", tc:"他们长期用给钱、买东西来代替陪伴和立规矩。"},
+    {d:"bribe", rev:false, t:"物质奖励和日常需求分得开，不是用来压情绪的。", tc:"物质奖励和日常需求分得开，不是用来压情绪的。"},
 
     // ---------- 4 后果承接 ----------
-    {d:"conseq", rev:true,  t:"孩子忘带东西、搞砸事，我立刻跑去替他收拾补救。"},
-    {d:"conseq", rev:true,  red:"孩子任何选择的后果，我都不会让他自己承担。", t:"孩子任何选择的后果，我都不会让他自己承担。"},
-    {d:"conseq", rev:true,  t:"自然后果（迟到、丢钱、作业没写）我都替他兜住。"},
-    {d:"conseq", rev:true,  t:"我怕他吃亏，所以不让他体验自己选择的后果。"},
-    {d:"conseq", rev:true,  t:"犯错之后我替他找理由、找台阶，而不是让他面对结果。"},
-    {d:"conseq", rev:true,  t:"他承担后果时我忍不住心软，半途把他捞出来。"},
-    {d:"conseq", rev:true,  t:"我把「不让他受一点委屈」当成保护。"},
-    {d:"conseq", rev:false, t:"孩子自己选择带来的后果，我让他先承受，再一起复盘。"},
-    {d:"conseq", rev:false, t:"我会帮他想办法，但不替他把责任抹掉。"},
-    {d:"conseq", rev:false, t:"我分得清哪些危险必须保护，哪些可以让他试错。"},
+    {d:"conseq", rev:true,  t:"孩子忘带东西、搞砸事，我立刻跑去替他收拾补救。", tc:"我忘带东西、搞砸事，他们立刻跑去替我收拾补救。"},
+    {d:"conseq", rev:true,  red:"孩子任何选择的后果，我都不会让他自己承担。", cr:"我任何选择的后果，他们都不会让我自己承担。", t:"孩子任何选择的后果，我都不会让他自己承担。", tc:"我任何选择的后果，他们都不会让我自己承担。"},
+    {d:"conseq", rev:true,  t:"自然后果（迟到、丢钱、作业没写）我都替他兜住。", tc:"自然后果（迟到、丢钱、作业没写）他们都替我兜住。"},
+    {d:"conseq", rev:true,  t:"我怕他吃亏，所以不让他体验自己选择的后果。", tc:"他们怕我吃亏，所以不让我体验自己选择的后果。"},
+    {d:"conseq", rev:true,  t:"犯错之后我替他找理由、找台阶，而不是让他面对结果。", tc:"犯错之后他们替我找理由、找台阶，而不是让我面对结果。"},
+    {d:"conseq", rev:true,  t:"他承担后果时我忍不住心软，半途把他捞出来。", tc:"我承担后果时他们忍不住心软，半途把我捞出来。"},
+    {d:"conseq", rev:true,  t:"我把「不让他受一点委屈」当成保护。", tc:"他们把「不让我受一点委屈」当成保护。"},
+    {d:"conseq", rev:false, t:"孩子自己选择带来的后果，我让他先承受，再一起复盘。", tc:"我自己选择带来的后果，他们让我先承受，再一起复盘。"},
+    {d:"conseq", rev:false, t:"我会帮他想办法，但不替他把责任抹掉。", tc:"他们会帮我想办法，但不替我把责任抹掉。"},
+    {d:"conseq", rev:false, t:"我分得清哪些危险必须保护，哪些可以让他试错。", tc:"他们分得清哪些危险必须保护，哪些可以让我试错。"},
 
     // ---------- 5 家庭口径 ----------
-    {d:"aligned", rev:true,  t:"我和配偶、老人对同一件事，一个管一个护。"},
-    {d:"aligned", rev:true,  t:"孩子在场时，大人之间互相拆台、否定对方的规矩。"},
-    {d:"aligned", rev:true,  t:"老人护着孩子，我当场不便发作，事后又埋怨。"},
-    {d:"aligned", rev:true,  t:"我在孩子面前说配偶或老人「说了不算」。"},
-    {d:"aligned", rev:true,  t:"两边规则不一致，孩子已经学会挑对自己有利的那边。"},
-    {d:"aligned", rev:false, t:"重大规矩我们事前统一口径，不当着孩子争论。"},
-    {d:"aligned", rev:false, t:"大人意见不一致时，先私下沟通，再给孩子一致说法。"},
-    {d:"aligned", rev:false, t:"我不在孩子面前贬低另一方的管教。"},
-    {d:"aligned", rev:false, t:"老人临时让步时，我事后会补齐边界，而不是默认算了。"},
-    {d:"aligned", rev:false, t:"我会和家人明确：谁在场，谁的口径算数。"},
+    {d:"aligned", rev:true,  t:"我和配偶、老人对同一件事，一个管一个护。", tc:"我父母、家里长辈对同一件事，一个管一个护。"},
+    {d:"aligned", rev:true,  t:"孩子在场时，大人之间互相拆台、否定对方的规矩。", tc:"我在场时，大人之间互相拆台、否定对方的规矩。"},
+    {d:"aligned", rev:true,  t:"老人护着孩子，我当场不便发作，事后又埋怨。", tc:"老人护着我，我父母当场不便发作，事后又埋怨。"},
+    {d:"aligned", rev:true,  t:"我在孩子面前说配偶或老人「说了不算」。", tc:"他们在我面前说另一方「说了不算」。"},
+    {d:"aligned", rev:true,  t:"两边规则不一致，孩子已经学会挑对自己有利的那边。", tc:"两边规则不一致，我已经学会挑对自己有利的那边。"},
+    {d:"aligned", rev:false, t:"重大规矩我们事前统一口径，不当着孩子争论。", tc:"重大规矩他们事前统一口径，不当着我争论。"},
+    {d:"aligned", rev:false, t:"大人意见不一致时，先私下沟通，再给孩子一致说法。", tc:"大人意见不一致时，先私下沟通，再给我一致说法。"},
+    {d:"aligned", rev:false, t:"我不在孩子面前贬低另一方的管教。", tc:"他们不在我面前贬低另一方的管教。"},
+    {d:"aligned", rev:false, t:"老人临时让步时，我事后会补齐边界，而不是默认算了。", tc:"老人临时让步时，我父母事后会补齐边界，而不是默认算了。"},
+    {d:"aligned", rev:false, t:"我会和家人明确：谁在场，谁的口径算数。", tc:"他们会和家人明确：谁在场，谁的口径算数。"},
 
     // ---------- 6 回避与复盘 ----------
-    {d:"avoid", rev:true,  t:"为了避免闹僵，我常把该立的规矩咽回去。"},
-    {d:"avoid", rev:true,  t:"冲突一升级我就回避，问题悬着不处理。"},
-    {d:"avoid", rev:true,  t:"事后我很少回想：这次我是不是又心软让步了。"},
-    {d:"avoid", rev:true,  t:"同样的亲子冲突反复发生，我却没有总结过原因。"},
-    {d:"avoid", rev:true,  t:"我把「孩子没跟我对着干」当成管教成功。"},
-    {d:"avoid", rev:true,  t:"我不敢跟孩子谈界限，怕破坏关系。"},
-    {d:"avoid", rev:false, t:"冲突过后我会复盘：哪一步是我退让了，为什么。"},
-    {d:"avoid", rev:false, t:"我知道适度的冲突不伤关系，一味回避才伤。"},
-    {d:"avoid", rev:false, t:"我能和孩子平静地讨论「这件事为什么不行」。"},
-    {d:"avoid", rev:false, t:"事后我会补谈当时没立住的边界。"}
+    {d:"avoid", rev:true,  t:"为了避免闹僵，我常把该立的规矩咽回去。", tc:"为了避免闹僵，他们常把该立的规矩咽回去。"},
+    {d:"avoid", rev:true,  t:"冲突一升级我就回避，问题悬着不处理。", tc:"冲突一升级他们就回避，问题悬着不处理。"},
+    {d:"avoid", rev:true,  t:"事后我很少回想：这次我是不是又心软让步了。", tc:"事后他们很少回想：这次是不是又心软让步了。"},
+    {d:"avoid", rev:true,  t:"同样的亲子冲突反复发生，我却没有总结过原因。", tc:"同样的冲突反复发生，他们却没有总结过原因。"},
+    {d:"avoid", rev:true,  t:"我把「孩子没跟我对着干」当成管教成功。", tc:"他们把「我没跟他们对着干」当成管教成功。"},
+    {d:"avoid", rev:true,  t:"我不敢跟孩子谈界限，怕破坏关系。", tc:"他们不敢跟我谈界限，怕破坏关系。"},
+    {d:"avoid", rev:false, t:"冲突过后我会复盘：哪一步是我退让了，为什么。", tc:"冲突过后他们会复盘：哪一步退让了，为什么。"},
+    {d:"avoid", rev:false, t:"我知道适度的冲突不伤关系，一味回避才伤。", tc:"他们知道适度的冲突不伤关系，一味回避才伤。"},
+    {d:"avoid", rev:false, t:"我能和孩子平静地讨论「这件事为什么不行」。", tc:"他们能和我平静地讨论「这件事为什么不行」。"},
+    {d:"avoid", rev:false, t:"事后我会补谈当时没立住的边界。", tc:"事后他们会补谈当时没立住的边界。"}
   ];
 
   var OPTS = ["完全不是","不太是","说不清","比较是","完全是"];
@@ -452,7 +477,58 @@
     avoid:"写下最近三次让你后悔的心软：每次先写「我哪一步让了」，再写「他当时做了什么」。顺序不能反。"
   };
 
-  var state = {idx:0, ans:{}};
+  // 被养育者（孩子）视角文案：描述你感受到的家庭，不给管教行动建议
+  var SAY_C = {
+    A:"在你感受到的家里，规矩相对稳。大人的体谅建立在清晰规矩上，你知道他们的拒绝是认真的，不用靠发脾气去换。",
+    B:"大体有原则。少数几处会在哭闹和场面压力下破例——这些缺口，你摸得比他们清楚。",
+    C:"边界已经松动。心软让步的次数开始多于守住的次数，你正在学到「闹一闹就有」。",
+    D:"边界基本守不住。规矩更多是说给你听的，脾气和场面才是家里真正通行的规则。",
+    E:"系统性失守。不是一次两次心软，而是你已经学会用情绪控制局面。这更多是家庭环境长期形成的结果，不是你的错。"
+  };
+
+  var DIM_TXT_C = {
+    rule:{
+      low:"规矩在你家更像一纸空文。你不需要记住约定，只需要记住谁心软、什么时候闹最有效。",
+      mid:"大方向有规矩，但执行时紧时松。你对这种不一致特别敏感，会专门挑他们松的时候开口。",
+      high:"他们的规矩前后一致。你能预期什么是可以的、什么不行，这种确定感本身就是安全感。"
+    },
+    yield:{
+      low:"你的情绪是家里最硬的通货。哭、闹、哀求、说他们不爱你，都能兑换到让步。",
+      mid:"多数时候能拒绝，但场面一难看、你一掉眼泪，他们就容易改口。你正在反复测试这条线。",
+      high:"他们能接住你的难过，同时不让步。这两件事不矛盾，也是最难练出来的分寸。"
+    },
+    bribe:{
+      low:"家里在用东西替代陪伴和规矩。关系被物质填满了，边界却没有立起来。",
+      mid:"哄你时常用奖励，但还没到长期替代管教的程度。分清「奖励」和「堵嘴」是接下来要看清的。",
+      high:"物质只用来表达需求和鼓励，不用来压情绪。你不会把「哭闹」和「得到东西」连在一起。"
+    },
+    conseq:{
+      low:"你没机会承担任何后果。你学会的不是为选择负责，而是「反正有人兜底」。",
+      mid:"小事上能让你试错，真出问题时还是忍不住捞你一把。后果只要半途撤回，就等于没发生过。",
+      high:"他们保护危险，也允许你试错。你在承担后果的过程里，慢慢学会了为自己的选择负责。"
+    },
+    aligned:{
+      low:"大人各说各话，你站在最有利的那一边。规矩在这个环境里没有办法真正落地。",
+      mid:"大方向能统一，但老人或配偶偶尔拆台，当时没接住。口径不一致，你第一时间就会发现。",
+      high:"他们在你面前是一套说法。有分歧先私下谈，这让规矩有了真正的权威。"
+    },
+    avoid:{
+      low:"冲突被压下去了，没有被解决。同样的事会一遍遍重演，而且一次比一次更难谈。",
+      mid:"事后偶尔会想，但很少真正复盘。他们记得自己累，却没记下到底是哪一步让出去的。",
+      high:"他们愿意在冲突之后回头补谈。关系不是靠回避冲突维持的，是靠每次把话说清楚。"
+    }
+  };
+
+  var TODO_C = {
+    rule:"记一条你家里最常前后不一的规矩：哪次答应了、哪次又反悔了，只记事实，不评对错。",
+    yield:"回想一次你靠哭闹得到东西的经历：当时你说了什么、他们怎么松口的。看清这条路径，不等于要怪谁。",
+    bribe:"分一分家里给你的东西：哪些是日常需求，哪些是用来堵情绪的。后者多半不需要你用吵闹去换。",
+    conseq:"想一件你搞砸了却被立刻兜底的事：如果当时让你自己承担，会是什么结果。只做推演，不追责。",
+    aligned:"写下家里谁说了算、谁护着你。两边口径不一致时，你通常站到哪一边。",
+    avoid:"记下最近一次家里闹僵后是怎么收场的：问题谈开了，还是被搁置下来。"
+  };
+
+  var state = {role:"parent", idx:0, ans:{}};
   var lastResult = null;
 
   // ---------- 工具 ----------
@@ -466,16 +542,23 @@
 
   function load(){
     try{
-      var raw = localStorage.getItem(STORE_KEY);
+      var raw = localStorage.getItem(storeKey());
+      if(!raw){
+        // 兼容旧版无角色的记录，归入家长视角
+        var legacy = localStorage.getItem(STORE_KEY);
+        if(legacy && state.role === "parent") raw = legacy;
+      }
       if(!raw) return null;
       var o = JSON.parse(raw);
       if(!o || !o.ans) return null;
+      if(!o.role) o.role = state.role;
       return o;
     }catch(e){ return null; }
   }
   function save(){
-    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+    try{ localStorage.setItem(storeKey(), JSON.stringify(state)); }catch(e){}
   }
+  function storeKey(){ return STORE_KEY + "." + state.role; }
 
   // ---------- 渲染答题 ----------
   function renderSection(){
@@ -489,8 +572,9 @@
       var qi = start + i;
       var q = QS[qi];
       var cur = state.ans[qi];
+      var qtext = (state.role === "child" && q.tc) ? q.tc : q.t;
       html += '<div class="q' + (cur !== undefined ? " answered" : "") + '" data-q="' + qi + '">';
-      html += '<div class="qt"><i>' + (qi+1) + ".</i>" + q.t + "</div><div class=\"opts\">";
+      html += '<div class="qt"><i>' + (qi+1) + ".</i>" + qtext + "</div><div class=\"opts\">";
       for(var v=0; v<5; v++){
         html += '<div class="opt' + (cur === v ? " sel" : "") + '" data-v="' + v + '">' + OPTS[v] + "</div>";
       }
@@ -543,7 +627,7 @@
       dimScores[q.d].got += s;
       dimScores[q.d].max += 4;
       total += s; max += 4;
-      if(q.red && q.rev && v >= 3) reds.push(q.red);
+      if(q.red && q.rev && v >= 3) reds.push((state.role === "child" && q.cr) ? q.cr : q.red);
     });
 
     var pct = Math.round(total / max * 100);
@@ -569,7 +653,7 @@
     $("#score-num").textContent = r.pct;
     $("#lv-text").textContent = lv.name;
 
-    var say = SAY[lv.k];
+    var say = (state.role === "child" ? SAY_C : SAY)[lv.k];
     if(r.reds.length){
       say = "总分" + r.pct + "不作数——你触发了 " + r.reds.length + " 条红线。" + say;
     }
@@ -604,29 +688,49 @@
       var band = d.pct >= 75 ? "high" : (d.pct >= 50 ? "mid" : "low");
       var label = band === "high" ? "较稳" : (band === "mid" ? "有缺口" : "明显不足");
       fh += '<div class="dimfb"><h4>' + d.name + '<span>' + d.pct + " 分 · " + label + "</span></h4>";
-      fh += "<p>" + DIM_TXT[d.id][band] + "</p></div>";
+      var DimTxt = state.role === "child" ? DIM_TXT_C : DIM_TXT;
+      fh += "<p>" + DimTxt[d.id][band] + "</p></div>";
     });
     $("#dimfbs").innerHTML = fh;
 
     // 建议
     var sorted = r.dims.slice().sort(function(a,b){ return a.pct - b.pct; });
-    var th = '<h3>从这两处下手，比全面改造有用</h3><ol>';
-    th += "<li><b>" + sorted[0].name + "（" + sorted[0].pct + " 分）</b><br>" + TODO[sorted[0].id] + "</li>";
-    th += "<li><b>" + sorted[1].name + "（" + sorted[1].pct + " 分）</b><br>" + TODO[sorted[1].id] + "</li>";
+    var Todo = state.role === "child" ? TODO_C : TODO;
+    var head = state.role === "child" ? "从这两处回看，先看清事实" : "从这两处下手，比全面改造有用";
+    var th = "<h3>" + head + "</h3><ol>";
+    th += "<li><b>" + sorted[0].name + "（" + sorted[0].pct + " 分）</b><br>" + Todo[sorted[0].id] + "</li>";
+    th += "<li><b>" + sorted[1].name + "（" + sorted[1].pct + " 分）</b><br>" + Todo[sorted[1].id] + "</li>";
     if(r.reds.length){
-      th += "<li><b>先处理红线项</b><br>上面列出的每一条，都值得单独拿出来处理：先停掉已经被当作手段的那条路径，再谈怎么立规矩。这一条排在所有方法之前。</li>";
+      th += "<li><b>先看红线项</b><br>上面列出的每一条，都值得单独拿出来想一想：是哪一条路径被当成了反复使用的办法，这一条排在所有分析之前。</li>";
     } else {
       th += "<li><b>把这份答案保存好，一年后再答一次</b><br>分数变没变不重要，重要的是你还记不记得当时哪一题最难选。</li>";
     }
     th += "</ol>";
     $("#todo").innerHTML = th;
 
+    var isChild = state.role === "child";
+    $("#sec-switch").style.display = isChild ? "none" : "";
+    $("#para-tired").style.display = isChild ? "none" : "";
+
     show("#scr-result");
   }
 
   // ---------- 事件 ----------
+  els("#role-row .role-card").forEach(function(card){
+    card.addEventListener("click", function(){
+      state.role = card.getAttribute("data-role");
+      els("#role-row .role-card").forEach(function(c){ c.classList.remove("sel"); });
+      card.classList.add("sel");
+      var btn = $("#btn-start");
+      btn.disabled = false;
+      btn.textContent = state.role === "child" ? "开始 · 被养育者视角（60 题）" : "开始 · 管教者视角（60 题）";
+      checkResume();
+    });
+  });
+
   $("#btn-start").addEventListener("click", function(){
-    state = {idx:0, ans:{}};
+    if(!state.role) return;
+    state = {role:state.role, idx:0, ans:{}};
     save();
     renderSection();
     show("#scr-quiz");
@@ -661,7 +765,7 @@
   });
 
   $("#btn-again").addEventListener("click", function(){
-    state = {idx:0, ans:{}};
+    state = {role:state.role, idx:0, ans:{}};
     save();
     renderSection();
     show("#scr-quiz");
@@ -670,7 +774,8 @@
   $("#btn-copy").addEventListener("click", function(){
     if(!lastResult) return;
     var r = lastResult, lv = level(r.pct);
-    var t = "【你是不是太心软了？· 自测结果】\n";
+    var roleLabel = state.role === "child" ? "被养育者视角" : "管教者视角";
+    var t = "【你是不是太心软了？· 自测结果 · " + roleLabel + "】\n";
     t += "总分：" + r.pct + "/100（" + lv.name + "）\n";
     r.dims.forEach(function(d){ t += "· " + d.name + "：" + d.pct + "\n"; });
     if(r.reds.length){
@@ -718,8 +823,8 @@
 
   $("#btn-reset").addEventListener("click", function(e){
     e.preventDefault();
-    try{ localStorage.removeItem(STORE_KEY); }catch(err){}
-    state = {idx:0, ans:{}};
+    try{ localStorage.removeItem(storeKey()); localStorage.removeItem(STORE_KEY); }catch(err){}
+    state = {role:state.role, idx:0, ans:{}};
     $("#resume-line").style.display = "none";
   });
 

@@ -69,6 +69,14 @@
   .dimcard b{display:block;font-size:14.5px;margin-bottom:4px}
   .dimcard span{font-size:13px;color:var(--mut);line-height:1.7}
 
+  .role-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+  .role-card{background:var(--card);border:1px solid var(--line);padding:16px 18px;border-radius:3px;cursor:pointer;transition:.16s}
+  .role-card:hover{border-color:var(--gold)}
+  .role-card.sel{border-color:var(--ink);background:#fbfaf6;box-shadow:inset 0 0 0 1px var(--ink)}
+  .role-card b{display:block;font-size:15px;margin-bottom:5px}
+  .role-card span{font-size:13px;color:var(--ink2);line-height:1.7}
+  .role-card .tag{display:inline-block;font-size:11px;color:var(--mut);margin-bottom:6px;letter-spacing:.08em}
+
   .series{margin:18px 0 6px}
   .series-tag{display:inline-block;font-size:12px;letter-spacing:.14em;color:var(--mut);margin-bottom:8px}
   .series-card{display:block;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
@@ -201,6 +209,21 @@
     <p>真正的评分人不是你，也不是我，是那个每天和你住在一起的人。<b>你现在给自己打的分，二十年后他会重新打一遍。</b></p>
   </div>
 
+  <h2 class="sec"><span class="num">00</span>你以谁的身份答</h2>
+  <p class="sec-note">同一套题有两种视角：管教者看自己怎么做，被养育者看自己家里怎么对你。先选一个，题目会换成对应的说法。</p>
+  <div class="role-row" id="role-row">
+    <div class="role-card" data-role="parent">
+      <span class="tag">身份一 · 管教者</span>
+      <b>我是家长 / 正在带人</b>
+      <span>按自己过去半年实际怎么对待孩子来答，主语是「我」。</span>
+    </div>
+    <div class="role-card" data-role="child">
+      <span class="tag">身份二 · 被养育者</span>
+      <b>我还没有孩子</b>
+      <span>按自己从小在这个家里感受到的情况来答，主语换成「我父母 / 家里长辈」，复盘原生家庭。</span>
+    </div>
+  </div>
+
   <div class="series">
     <span class="series-tag">同系列自测</span>
     <a class="series-card" href="../soft-boundary-quiz/">
@@ -225,11 +248,11 @@
     <li>五个选项：<b>完全不是 / 不太是 / 说不清 / 比较是 / 完全是</b>。按<b>过去半年</b>的真实情况答，不按"我应该"答。</li>
     <li>有些题是<b>反向</b>的（描述的是坏做法），混在中间，答之前先读完整句。</li>
     <li>标了 <b>红线</b> 的题不进总分算法：只要触发，总分直接不作数——那些不是扣分项，是一票否决。</li>
-    <li>还没当父母也能做：把"孩子"换成"你将来那个孩子"，很多题你心里其实已经有答案了。</li>
+    <li>选「被养育者」视角时，题目里的「孩子」指你自己，「我」指你父母或家里长辈。</li>
   </ul>
 
   <p class="center" style="margin-top:30px">
-    <button class="btn" id="btn-start">开始 · 60 题（约 8 分钟）</button>
+    <button class="btn" id="btn-start" disabled>先选身份，再开始 · 60 题</button>
   </p>
   <p class="center muted" id="resume-line" style="display:none">
     检测到上次没做完的记录 · <a href="#" id="btn-resume" style="color:#9b2226">继续</a> ｜ <a href="#" id="btn-reset" style="color:#82868c">清空重来</a>
@@ -274,7 +297,7 @@
   <div id="redbox"></div>
 
   <h2 class="sec"><span class="num">03</span>六个维度</h2>
-  <p class="sec-note">分数越低，越是你孩子的日常。</p>
+  <p class="sec-note" id="dim-note">分数越低，越是你孩子的日常。</p>
   <div class="bars" id="bars"></div>
 
   <h2 class="sec"><span class="num">04</span>逐项说明</h2>
@@ -288,11 +311,13 @@
     <cite>—— 一起公开报道里的当事人自述。她那年 16 岁。</cite>
   </blockquote>
 
-  <p>这句话之所以被记住，不是因为恨有多深，而是因为<b>伤害是从最该保护她的那一侧来的</b>。这份卷子上每一条扣分，都指向同一个方向：孩子会记住的，从来不是你说了什么道理，而是你让谁站在了他对面。</p>
+  <p id="para-tired">这句话之所以被记住，不是因为恨有多深，而是因为<b>伤害是从最该保护她的那一侧来的</b>。这份卷子上每一条扣分，都指向同一个方向：孩子会记住的，从来不是你说了什么道理，而是你让谁站在了他对面。</p>
 
+  <div id="sec-switch">
   <h2 class="sec"><span class="num">06</span>换个视角再答一遍</h2>
   <p>把这 60 题原样念给你的孩子听，只把主语换一下——"我爸/我妈会……"——让他来选。你不需要他把分数说出口，你只要看他哪几题停得最久。</p>
   <p class="muted">如果两份卷子的分数差超过 20 分，那份低的才是真的。</p>
+  </div>
 
   <div class="nav" style="margin-top:26px">
     <div class="left">
@@ -328,76 +353,76 @@
   // red: 触发红线时的说明文字
   var QS = [
     // ---------- 1 情绪与失控 ----------
-    {d:"emo", rev:true,  red:"我打过孩子，打到有痕迹、有伤，或者需要看医生。", t:"我打过孩子，打到留下痕迹、有伤，或者需要看医生。"},
-    {d:"emo", rev:true,  t:"我生气时会提高音量、摔东西、砸门，孩子在旁边也照旧。"},
-    {d:"emo", rev:true,  red:"我对孩子说过「我后悔生你」「你怎么不去死」。", t:"我对孩子说过「我后悔生你」「你怎么不去死」这种话。"},
-    {d:"emo", rev:true,  red:"我在气头上说过「我不要你了」「你给我滚出去」。", t:"我在气头上说过「我不要你了」「你给我滚出去」。"},
-    {d:"emo", rev:false, t:"我发火的时候能说出自己的情绪（我烦、我怕、我累），而不是只说「你气死我了」。"},
-    {d:"emo", rev:false, t:"情绪上来时我能先离开房间几分钟，冷静下来再谈。"},
-    {d:"emo", rev:false, t:"孩子哭闹时，我能等他把情绪落地，再讲道理。"},
-    {d:"emo", rev:true,  t:"我把工作或婚姻里的火，发到过孩子身上。"},
-    {d:"emo", rev:false, t:"骂完、打完，我会主动跟孩子道歉，并且说清我错在哪一步。"},
-    {d:"emo", rev:true,  t:"我要求孩子控制脾气，自己却做不到。"},
+    {d:"emo", rev:true,  red:"我打过孩子，打到有痕迹、有伤，或者需要看医生。", cr:"他们打过我，打到有痕迹、有伤，或者需要看医生。", t:"我打过孩子，打到留下痕迹、有伤，或者需要看医生。", tc:"他们打过我，打到留下痕迹、有伤，或者需要看医生。"},
+    {d:"emo", rev:true,  t:"我生气时会提高音量、摔东西、砸门，孩子在旁边也照旧。", tc:"他们生气时会提高音量、摔东西、砸门，我在旁边也照旧。"},
+    {d:"emo", rev:true,  red:"我对孩子说过「我后悔生你」「你怎么不去死」。", cr:"他们对我说过「我后悔生你」「你怎么不去死」。", t:"我对孩子说过「我后悔生你」「你怎么不去死」这种话。", tc:"他们对我说过「我后悔生你」「你怎么不去死」这种话。"},
+    {d:"emo", rev:true,  red:"我在气头上说过「我不要你了」「你给我滚出去」。", cr:"他们在气头上说过「我不要你了」「你给我滚出去」。", t:"我在气头上说过「我不要你了」「你给我滚出去」。", tc:"他们在气头上说过「我不要你了」「你给我滚出去」。"},
+    {d:"emo", rev:false, t:"我发火的时候能说出自己的情绪（我烦、我怕、我累），而不是只说「你气死我了」。", tc:"他们发火的时候能说出自己的情绪（烦、怕、累），而不是只说「你气死我了」。"},
+    {d:"emo", rev:false, t:"情绪上来时我能先离开房间几分钟，冷静下来再谈。", tc:"情绪上来时他们能先离开房间几分钟，冷静下来再谈。"},
+    {d:"emo", rev:false, t:"孩子哭闹时，我能等他把情绪落地，再讲道理。", tc:"我哭闹时，他们能等我把情绪落地，再讲道理。"},
+    {d:"emo", rev:true,  t:"我把工作或婚姻里的火，发到过孩子身上。", tc:"他们把工作或婚姻里的火，发到过我身上。"},
+    {d:"emo", rev:false, t:"骂完、打完，我会主动跟孩子道歉，并且说清我错在哪一步。", tc:"骂完、打完，他们会主动跟我道歉，并且说清错在哪一步。"},
+    {d:"emo", rev:true,  t:"我要求孩子控制脾气，自己却做不到。", tc:"他们要求我控制脾气，自己却做不到。"},
 
     // ---------- 2 沟通与倾听 ----------
-    {d:"talk", rev:true,  t:"孩子跟我说话时，我经常一边看手机一边「嗯、嗯」。"},
-    {d:"talk", rev:false, t:"孩子说完之后，我能复述一遍他的意思，确认我没听错。"},
-    {d:"talk", rev:true,  t:"孩子讲学校的事，我第一句就是评价或指点，很少先问「然后呢」。"},
-    {d:"talk", rev:false, t:"我每天至少有 15 分钟，只跟孩子说话，不做别的事。"},
-    {d:"talk", rev:true,  t:"我习惯用「你怎么又……」开头跟孩子说话。"},
-    {d:"talk", rev:false, t:"孩子说「没事」的时候，我分得清他是真没事，还是不想跟我说。"},
-    {d:"talk", rev:false, t:"我会问孩子「你怎么想」，并且真的等他说完再开口。"},
-    {d:"talk", rev:true,  t:"我常替孩子把话说完，或者中途打断他。"},
-    {d:"talk", rev:false, t:"孩子告诉我的秘密，我没有转手讲给别人听（包括亲戚和家长群）。"},
-    {d:"talk", rev:false, t:"我不知道的事，我会说「我不知道」，而不是硬给一个答案。"},
+    {d:"talk", rev:true,  t:"孩子跟我说话时，我经常一边看手机一边「嗯、嗯」。", tc:"我跟他们说话时，他们经常一边看手机一边「嗯、嗯」。"},
+    {d:"talk", rev:false, t:"孩子说完之后，我能复述一遍他的意思，确认我没听错。", tc:"我说完之后，他们能复述一遍我的意思，确认没听错。"},
+    {d:"talk", rev:true,  t:"孩子讲学校的事，我第一句就是评价或指点，很少先问「然后呢」。", tc:"我讲学校的事，他们第一句就是评价或指点，很少先问「然后呢」。"},
+    {d:"talk", rev:false, t:"我每天至少有 15 分钟，只跟孩子说话，不做别的事。", tc:"他们每天至少有 15 分钟，只跟我说话，不做别的事。"},
+    {d:"talk", rev:true,  t:"我习惯用「你怎么又……」开头跟孩子说话。", tc:"他们习惯用「你怎么又……」开头跟我说话。"},
+    {d:"talk", rev:false, t:"孩子说「没事」的时候，我分得清他是真没事，还是不想跟我说。", tc:"我说「没事」的时候，他们分得清我是真没事，还是不想跟他们说。"},
+    {d:"talk", rev:false, t:"我会问孩子「你怎么想」，并且真的等他说完再开口。", tc:"他们会问我「你怎么想」，并且真的等我说完再开口。"},
+    {d:"talk", rev:true,  t:"我常替孩子把话说完，或者中途打断他。", tc:"他们常替我把话说完，或者中途打断我。"},
+    {d:"talk", rev:false, t:"孩子告诉我的秘密，我没有转手讲给别人听（包括亲戚和家长群）。", tc:"我告诉他们的秘密，他们没有转手讲给别人听（包括亲戚和家长群）。"},
+    {d:"talk", rev:false, t:"我不知道的事，我会说「我不知道」，而不是硬给一个答案。", tc:"他们不知道的事，会说「我不知道」，而不是硬给一个答案。"},
 
     // ---------- 3 边界与隐私 ----------
-    {d:"line", rev:true,  red:"我翻过孩子的日记、聊天记录或书包，并且没告诉他。", t:"我翻过孩子的日记、聊天记录或书包，并且没有告诉他。"},
-    {d:"line", rev:false, t:"进孩子房间之前我会敲门，并等他回应。"},
-    {d:"line", rev:true,  red:"我把孩子的糗事、成绩、体重当谈资讲给别人听。", t:"我把孩子的糗事、成绩、体重当谈资讲给别人听。"},
-    {d:"line", rev:false, t:"孩子的手机和账号，我事先说清规则，而不是随时突袭检查。"},
-    {d:"line", rev:true,  red:"我在亲友面前数落孩子，说是「激将法」。", t:"我在亲友面前数落孩子，还说是为了「激将」。"},
-    {d:"line", rev:false, t:"我尊重孩子说「不」的权利，包括不想被抱、不想表演节目。"},
-    {d:"line", rev:true,  t:"孩子的东西（钱、礼物、作品），我不问就拿去用或者送人。"},
-    {d:"line", rev:true,  t:"我把孩子的事发到朋友圈、短视频，没有问过他同不同意。"},
-    {d:"line", rev:true,  t:"孩子关上门的时候，我会去门口听。"},
-    {d:"line", rev:false, t:"我分得清「我要知道」和「我该知道」。"},
+    {d:"line", rev:true,  red:"我翻过孩子的日记、聊天记录或书包，并且没告诉他。", cr:"他们翻过我的日记、聊天记录或书包，并且没有告诉我。", t:"我翻过孩子的日记、聊天记录或书包，并且没有告诉他。", tc:"他们翻过我的日记、聊天记录或书包，并且没有告诉我。"},
+    {d:"line", rev:false, t:"进孩子房间之前我会敲门，并等他回应。", tc:"进我房间之前他们会敲门，并等我回应。"},
+    {d:"line", rev:true,  red:"我把孩子的糗事、成绩、体重当谈资讲给别人听。", cr:"他们把我的糗事、成绩、体重当谈资讲给别人听。", t:"我把孩子的糗事、成绩、体重当谈资讲给别人听。", tc:"他们把我的糗事、成绩、体重当谈资讲给别人听。"},
+    {d:"line", rev:false, t:"孩子的手机和账号，我事先说清规则，而不是随时突袭检查。", tc:"我的手机和账号，他们事先说清规则，而不是随时突袭检查。"},
+    {d:"line", rev:true,  red:"我在亲友面前数落孩子，说是「激将法」。", cr:"他们在亲友面前数落我，还说是为了「激将」。", t:"我在亲友面前数落孩子，还说是为了「激将」。", tc:"他们在亲友面前数落我，还说是为了「激将」。"},
+    {d:"line", rev:false, t:"我尊重孩子说「不」的权利，包括不想被抱、不想表演节目。", tc:"他们尊重我说「不」的权利，包括不想被抱、不想表演节目。"},
+    {d:"line", rev:true,  t:"孩子的东西（钱、礼物、作品），我不问就拿去用或者送人。", tc:"我的东西（钱、礼物、作品），他们不问就拿去用或者送人。"},
+    {d:"line", rev:true,  t:"我把孩子的事发到朋友圈、短视频，没有问过他同不同意。", tc:"他们把我的事发到朋友圈、短视频，没有问过我同不同意。"},
+    {d:"line", rev:true,  t:"孩子关上门的时候，我会去门口听。", tc:"我关上门的时候，他们会去门口听。"},
+    {d:"line", rev:false, t:"我分得清「我要知道」和「我该知道」。", tc:"他们分得清「要知道」和「该知道」。"},
 
     // ---------- 4 尊重与独立 ----------
-    {d:"resp", rev:false, t:"孩子可以和我意见不同，我不会因此少爱他一点。"},
-    {d:"resp", rev:true,  t:"我把孩子当成我的作品、我的面子。"},
-    {d:"resp", rev:false, t:"孩子的专业、工作、伴侣，就算我不认同，决定权我也交给他。"},
-    {d:"resp", rev:true,  t:"我常用「我这是为你好」结束讨论。"},
-    {d:"resp", rev:true,  t:"孩子自己能做的事（穿衣、收拾、道歉、解决同学矛盾），我替他做了。"},
-    {d:"resp", rev:true,  t:"我拿孩子和别人家孩子比较。"},
-    {d:"resp", rev:false, t:"我能说出孩子三个跟成绩无关的优点。"},
-    {d:"resp", rev:true,  red:"我骂孩子时说「你怎么这么笨」「你没出息」「养你有什么用」。", t:"我骂孩子时会说「你怎么这么笨」「你没出息」「养你有什么用」。"},
-    {d:"resp", rev:false, t:"我承认孩子有权生气，也有权不喜欢我。"},
-    {d:"resp", rev:false, t:"孩子自己选的后果（忘带作业、丢了钱），我让他自己承担，不替他兜。"},
+    {d:"resp", rev:false, t:"孩子可以和我意见不同，我不会因此少爱他一点。", tc:"我可以和他们意见不同，他们不会因此少爱我一点。"},
+    {d:"resp", rev:true,  t:"我把孩子当成我的作品、我的面子。", tc:"他们把我当成他们的作品、面子。"},
+    {d:"resp", rev:false, t:"孩子的专业、工作、伴侣，就算我不认同，决定权我也交给他。", tc:"我的专业、工作、伴侣，就算他们不认同，决定权也交给我。"},
+    {d:"resp", rev:true,  t:"我常用「我这是为你好」结束讨论。", tc:"他们常用「我这是为你好」结束讨论。"},
+    {d:"resp", rev:true,  t:"孩子自己能做的事（穿衣、收拾、道歉、解决同学矛盾），我替他做了。", tc:"我自己能做的事（穿衣、收拾、道歉、解决同学矛盾），他们替我做了。"},
+    {d:"resp", rev:true,  t:"我拿孩子和别人家孩子比较。", tc:"他们拿我和别人家孩子比较。"},
+    {d:"resp", rev:false, t:"我能说出孩子三个跟成绩无关的优点。", tc:"他们能说出我三个跟成绩无关的优点。"},
+    {d:"resp", rev:true,  red:"我骂孩子时说「你怎么这么笨」「你没出息」「养你有什么用」。", cr:"他们骂我时会说「你怎么这么笨」「你没出息」「养你有什么用」。", t:"我骂孩子时会说「你怎么这么笨」「你没出息」「养你有什么用」。", tc:"他们骂我时会说「你怎么这么笨」「你没出息」「养你有什么用」。"},
+    {d:"resp", rev:false, t:"我承认孩子有权生气，也有权不喜欢我。", tc:"他们承认我有权生气，也有权不喜欢他们。"},
+    {d:"resp", rev:false, t:"孩子自己选的后果（忘带作业、丢了钱），我让他自己承担，不替他兜。", tc:"我自己选的后果（忘带作业、丢了钱），他们让我自己承担，不替我兜。"},
 
     // ---------- 5 诚实与示范 ----------
-    {d:"hon", rev:true,  red:"我当着孩子的面撒谎，教他应付亲戚、老师或查票的人。", t:"我当着孩子的面撒小谎（请假、逃票、应付亲戚），还教他跟着说。"},
-    {d:"hon", rev:false, t:"我答应孩子的事会做到；做不到会提前说，并解释原因。"},
-    {d:"hon", rev:true,  red:"我用「再哭警察就来抓你」「不要你了」吓孩子。", t:"我用「再哭警察就来抓你」「不要你了」来吓孩子。"},
-    {d:"hon", rev:false, t:"我承诺的奖励和惩罚会兑现，不随当天心情改。"},
-    {d:"hon", rev:true,  t:"我在孩子面前说配偶或者长辈的坏话。"},
-    {d:"hon", rev:false, t:"我做错事会承认，包括对孩子承认。"},
-    {d:"hon", rev:true,  red:"我让孩子替家里的错打掩护。", t:"我让孩子替家里打掩护，比如对外说「我爸不在家」。"},
-    {d:"hon", rev:true,  t:"我定的规矩自己也不守——不让孩子玩手机，我自己抱着手机不撒手。"},
-    {d:"hon", rev:true,  t:"我在孩子面前吹嘘过占便宜、走关系、欺负人得利的事。"},
-    {d:"hon", rev:false, t:"孩子问的问题我不知道时，我会说「我去查一下」，而不是编。"},
+    {d:"hon", rev:true,  red:"我当着孩子的面撒谎，教他应付亲戚、老师或查票的人。", cr:"他们当着我的面撒小谎（请假、逃票、应付亲戚），还教我跟着说。", t:"我当着孩子的面撒小谎（请假、逃票、应付亲戚），还教他跟着说。", tc:"他们当着我的面撒小谎（请假、逃票、应付亲戚），还教我跟着说。"},
+    {d:"hon", rev:false, t:"我答应孩子的事会做到；做不到会提前说，并解释原因。", tc:"他们答应我的事会做到；做不到会提前说，并解释原因。"},
+    {d:"hon", rev:true,  red:"我用「再哭警察就来抓你」「不要你了」吓孩子。", cr:"他们用「再哭警察就来抓你」「不要你了」来吓我。", t:"我用「再哭警察就来抓你」「不要你了」来吓孩子。", tc:"他们用「再哭警察就来抓你」「不要你了」来吓我。"},
+    {d:"hon", rev:false, t:"我承诺的奖励和惩罚会兑现，不随当天心情改。", tc:"他们承诺的奖励和惩罚会兑现，不随当天心情改。"},
+    {d:"hon", rev:true,  t:"我在孩子面前说配偶或者长辈的坏话。", tc:"他们在我面前说配偶或者长辈的坏话。"},
+    {d:"hon", rev:false, t:"我做错事会承认，包括对孩子承认。", tc:"他们做错事会承认，包括对我承认。"},
+    {d:"hon", rev:true,  red:"我让孩子替家里的错打掩护。", cr:"他们让我替家里打掩护，比如对外说「我爸不在家」。", t:"我让孩子替家里打掩护，比如对外说「我爸不在家」。", tc:"他们让我替家里打掩护，比如对外说「我爸不在家」。"},
+    {d:"hon", rev:true,  t:"我定的规矩自己也不守——不让孩子玩手机，我自己抱着手机不撒手。", tc:"他们定的规矩自己也不守——不让我玩手机，他们自己抱着手机不撒手。"},
+    {d:"hon", rev:true,  t:"我在孩子面前吹嘘过占便宜、走关系、欺负人得利的事。", tc:"他们在我面前吹嘘过占便宜、走关系、欺负人得利的事。"},
+    {d:"hon", rev:false, t:"孩子问的问题我不知道时，我会说「我去查一下」，而不是编。", tc:"我问的问题他们不知道时，会说「我去查一下」，而不是编。"},
 
     // ---------- 6 责任与自省 ----------
-    {d:"own", rev:true,  red:"我把孩子交给过「矫正」「特训」机构，让他们上门带走。", t:"我考虑过、或者已经把孩子交给「行为矫正」「特训」机构，让他们上门强制带走。"},
-    {d:"own", rev:true,  t:"孩子一出问题，我第一反应是找他的错，而不是先看我做了什么。"},
-    {d:"own", rev:false, t:"我愿意为孩子的问题去学习、去咨询、去改自己，而不只是要求孩子改。"},
-    {d:"own", rev:true,  t:"我把管教交给学校、机构或者老人，觉得花了钱就有人替我管。"},
-    {d:"own", rev:false, t:"我会定期回想：这半年我在哪些地方伤过他。"},
-    {d:"own", rev:true,  red:"我认同「孩子不打不成器」「打是亲骂是爱」。", t:"我认同「孩子不打不成器」「打是亲骂是爱」。"},
-    {d:"own", rev:false, t:"我知道我父母的哪些做法伤过我，并且刻意不去重复。"},
-    {d:"own", rev:true,  t:"我因为怕麻烦、怕丢脸，隐瞒过孩子的真实状况（心理问题、被欺凌、被伤害）。"},
-    {d:"own", rev:true,  red:"家里有家暴、酗酒、赌博或长期冷战，我认为「孩子小，不懂」。", t:"家里有家暴、酗酒、赌博或者长期冷战，我认为「孩子小，不懂」。"},
-    {d:"own", rev:false, t:"别人（老师、亲戚、甚至孩子）指出我的问题时，我会先听完，而不是立刻反驳。"}
+    {d:"own", rev:true,  red:"我把孩子交给过「矫正」「特训」机构，让他们上门带走。", cr:"他们考虑过、或者已经把我交给「行为矫正」「特训」机构，让他们上门强制带走。", t:"我考虑过、或者已经把孩子交给「行为矫正」「特训」机构，让他们上门强制带走。", tc:"他们考虑过、或者已经把我交给「行为矫正」「特训」机构，让他们上门强制带走。"},
+    {d:"own", rev:true,  t:"孩子一出问题，我第一反应是找他的错，而不是先看我做了什么。", tc:"我一出问题，他们第一反应是找我的错，而不是先看自己做了什么。"},
+    {d:"own", rev:false, t:"我愿意为孩子的问题去学习、去咨询、去改自己，而不只是要求孩子改。", tc:"他们愿意为我的问题去学习、去咨询、去改自己，而不只是要求我改。"},
+    {d:"own", rev:true,  t:"我把管教交给学校、机构或者老人，觉得花了钱就有人替我管。", tc:"他们把管教交给学校、机构或者老人，觉得花了钱就有人替他们管。"},
+    {d:"own", rev:false, t:"我会定期回想：这半年我在哪些地方伤过他。", tc:"他们会定期回想：这半年在哪些地方伤过我。"},
+    {d:"own", rev:true,  red:"我认同「孩子不打不成器」「打是亲骂是爱」。", cr:"他们认同「孩子不打不成器」「打是亲骂是爱」。", t:"我认同「孩子不打不成器」「打是亲骂是爱」。", tc:"他们认同「孩子不打不成器」「打是亲骂是爱」。"},
+    {d:"own", rev:false, t:"我知道我父母的哪些做法伤过我，并且刻意不去重复。", tc:"他们知道自己父母的哪些做法伤过自己，并且刻意不去重复到我身上。"},
+    {d:"own", rev:true,  t:"我因为怕麻烦、怕丢脸，隐瞒过孩子的真实状况（心理问题、被欺凌、被伤害）。", tc:"他们因为怕麻烦、怕丢脸，隐瞒过我的真实状况（心理问题、被欺凌、被伤害）。"},
+    {d:"own", rev:true,  red:"家里有家暴、酗酒、赌博或长期冷战，我认为「孩子小，不懂」。", cr:"家里有家暴、酗酒、赌博或者长期冷战，他们认为「孩子小，不懂」。", t:"家里有家暴、酗酒、赌博或者长期冷战，我认为「孩子小，不懂」。", tc:"家里有家暴、酗酒、赌博或者长期冷战，他们认为「孩子小，不懂」。"},
+    {d:"own", rev:false, t:"别人（老师、亲戚、甚至孩子）指出我的问题时，我会先听完，而不是立刻反驳。", tc:"别人（老师、亲戚、甚至我）指出他们的问题时，他们会先听完，而不是立刻反驳。"}
   ];
 
   var OPTS = ["完全不是","不太是","说不清","比较是","完全是"];
@@ -452,7 +477,57 @@
     own:"写下来：这半年让你最不舒服的三次冲突，每次先写「我做了什么」，再写「他做了什么」。顺序不能反。"
   };
 
-  var state = {idx:0, ans:{}};
+  var SAY_C = {
+    A:"从你描述的日常看，这个家在情绪、沟通、边界上是相对安全的——前提是你凭真实感受作答。",
+    B:"大体过得去。但有几处缺口，你可能当时没说，后来慢慢懒得说。",
+    C:"及格线附近。这个分数段的孩子，通常已经学着不跟家里说真话了——不是叛逆，是算过成本。",
+    D:"不太理想。不是谁故意坏，是有些做法的代价当时看不出来，体现在你后来愿不愿意回家。",
+    E:"问题较重。这里面有些东西，会需要你以后用很多年去消化。"
+  };
+
+  var DIM_TXT_C = {
+    emo:{
+      low:"这个家常用音量、摔东西、辱骂解决问题。你学到的不是道理，是「谁凶谁赢」。",
+      mid:"大多数时候能压住，但关键时刻会失控——而你记住的，恰恰是那几次。",
+      high:"他们在情绪上是相对安全的成年人。这比说过的所有道理都有用。"
+    },
+    talk:{
+      low:"你跟他们说话的成本太高了。你早晚会学会一件事：不说最省事。",
+      mid:"他们会听，但常听到一半就开始指导。你要的往往不是方案，是有人站在你这边听三分钟。",
+      high:"你愿意跟他们说真话。这是最难建立、也最容易一次毁掉的东西。"
+    },
+    line:{
+      low:"他们把「了解你」和「占有你」当成了同一件事。被翻过的东西，你不会再放回原处。",
+      mid:"大方向上有边界感，但仍有几处默认「我是家长所以可以」。你对这些特别敏感。",
+      high:"他们分得清关心和侵入。你在家里有一块属于自己的地方，这很奢侈。"
+    },
+    resp:{
+      low:"在他们这里你更像一个项目，而不是一个人。项目出问题要修，人出问题要问为什么。",
+      mid:"他们嘴上尊重你，实际还在替你做决定。你会照做，然后慢慢不再告诉他们你在想什么。",
+      high:"他们把你当独立的人看。这样的孩子长大后，遇事第一反应是回家商量，而不是瞒着。"
+    },
+    hon:{
+      low:"他们教的和做的不是一套。你不会听他们的，你会学他们。",
+      mid:"原则上有要求，但他们自己时常破例。规矩一旦能随心情改，就不再是规矩。",
+      high:"他们说的和做的基本对得上。你对「可信」这件事的第一印象，来自他们。"
+    },
+    own:{
+      low:"问题永远在你身上。这套逻辑一旦成立，家里就会一直需要更硬的手段。",
+      mid:"他们会反省，但通常在事情闹大之后。日常的小裂缝，倾向于让它过去。",
+      high:"他们把你当镜子，而不是当病灶。这是六个维度里最难的一项，多数人卡在这里。"
+    }
+  };
+
+  var TODO_C = {
+    emo:"先记下你最容易被哪种声音引爆：摔门、拔高音量，还是翻旧账。分清那是他们的情绪，不是你做错了。",
+    talk:"挑一件你一直没跟家里说过的小事，先不急着说出口。写下当时为什么选择不说，这本身就是梳理。",
+    line:"列三样你需要私人空间的东西（日记、手机、房间、物品），分清哪些可以共享，哪些只属于你。",
+    resp:"写下你被替做的决定里，哪几件最让你不舒服。你成年后可以逐步收回，不必一次性对抗。",
+    hon:"观察他们自己守不守定的规矩，把「说的」和「做的」分开记，别用同一套标准要求自己。",
+    own:"别替他们的问题找理由，也别急着把责任全揽到自己身上。先把事实和你的感受分开写。"
+  };
+
+  var state = {role:"parent", idx:0, ans:{}};
   var lastResult = null;
 
   // ---------- 工具 ----------
@@ -466,16 +541,23 @@
 
   function load(){
     try{
-      var raw = localStorage.getItem(STORE_KEY);
+      var raw = localStorage.getItem(storeKey());
+      if(!raw){
+        // 兼容旧版无角色的记录，归入家长视角
+        var legacy = localStorage.getItem(STORE_KEY);
+        if(legacy && state.role === "parent") raw = legacy;
+      }
       if(!raw) return null;
       var o = JSON.parse(raw);
       if(!o || !o.ans) return null;
+      if(!o.role) o.role = state.role;
       return o;
     }catch(e){ return null; }
   }
   function save(){
-    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+    try{ localStorage.setItem(storeKey(), JSON.stringify(state)); }catch(e){}
   }
+  function storeKey(){ return STORE_KEY + "." + state.role; }
 
   // ---------- 渲染答题 ----------
   function renderSection(){
@@ -489,8 +571,9 @@
       var qi = start + i;
       var q = QS[qi];
       var cur = state.ans[qi];
+      var qtext = (state.role === "child" && q.tc) ? q.tc : q.t;
       html += '<div class="q' + (cur !== undefined ? " answered" : "") + '" data-q="' + qi + '">';
-      html += '<div class="qt"><i>' + (qi+1) + ".</i>" + q.t + "</div><div class=\"opts\">";
+      html += '<div class="qt"><i>' + (qi+1) + ".</i>" + qtext + "</div><div class=\"opts\">";
       for(var v=0; v<5; v++){
         html += '<div class="opt' + (cur === v ? " sel" : "") + '" data-v="' + v + '">' + OPTS[v] + "</div>";
       }
@@ -544,7 +627,7 @@
       dimScores[q.d].got += s;
       dimScores[q.d].max += 4;
       total += s; max += 4;
-      if(q.red && q.rev && v >= 3) reds.push(q.red);
+      if(q.red && q.rev && v >= 3) reds.push((state.role === "child" && q.cr) ? q.cr : q.red);
     });
 
     var pct = Math.round(total / max * 100);
@@ -570,7 +653,7 @@
     $("#score-num").textContent = r.pct;
     $("#lv-text").textContent = lv.name;
 
-    var say = SAY[lv.k];
+    var say = (state.role === "child" ? SAY_C : SAY)[lv.k];
     if(r.reds.length){
       say = "总分" + r.pct + "不作数——你触发了 " + r.reds.length + " 条红线。" + say;
     }
@@ -605,29 +688,54 @@
       var band = d.pct >= 75 ? "high" : (d.pct >= 50 ? "mid" : "low");
       var label = band === "high" ? "较稳" : (band === "mid" ? "有缺口" : "明显不足");
       fh += '<div class="dimfb"><h4>' + d.name + '<span>' + d.pct + " 分 · " + label + "</span></h4>";
-      fh += "<p>" + DIM_TXT[d.id][band] + "</p></div>";
+      var DimTxt = state.role === "child" ? DIM_TXT_C : DIM_TXT;
+      fh += "<p>" + DimTxt[d.id][band] + "</p></div>";
     });
     $("#dimfbs").innerHTML = fh;
 
     // 建议
+    var isChild = state.role === "child";
     var sorted = r.dims.slice().sort(function(a,b){ return a.pct - b.pct; });
-    var th = '<h3>从这两处下手，比全面改造有用</h3><ol>';
-    th += "<li><b>" + sorted[0].name + "（" + sorted[0].pct + " 分）</b><br>" + TODO[sorted[0].id] + "</li>";
-    th += "<li><b>" + sorted[1].name + "（" + sorted[1].pct + " 分）</b><br>" + TODO[sorted[1].id] + "</li>";
+    var Todo = isChild ? TODO_C : TODO;
+    var head = isChild ? "从这两处回看，先看清事实" : "从这两处下手，比全面改造有用";
+    var th = "<h3>" + head + "</h3><ol>";
+    th += "<li><b>" + sorted[0].name + "（" + sorted[0].pct + " 分）</b><br>" + Todo[sorted[0].id] + "</li>";
+    th += "<li><b>" + sorted[1].name + "（" + sorted[1].pct + " 分）</b><br>" + Todo[sorted[1].id] + "</li>";
     if(r.reds.length){
-      th += "<li><b>先处理红线项</b><br>上面列出的每一条，都值得单独拿出来处理：如果是暴力，就先保证不再发生；如果是把孩子交出去了，就先弄清楚他现在在哪儿、谁在管他。这一条排在所有方法之前。</li>";
+      if(isChild){
+        th += "<li><b>先看红线项</b><br>上面列出的每一条，都值得单独拿出来想一想：哪些是你长期承受、又一直被劝「别计较」的。这一条排在所有分析之前。</li>";
+      } else {
+        th += "<li><b>先处理红线项</b><br>上面列出的每一条，都值得单独拿出来处理：如果是暴力，就先保证不再发生；如果是把孩子交出去了，就先弄清楚他现在在哪儿、谁在管他。这一条排在所有方法之前。</li>";
+      }
     } else {
       th += "<li><b>把这份答案保存好，一年后再答一次</b><br>分数变没变不重要，重要的是你还记不记得当时哪一题最难选。</li>";
     }
     th += "</ol>";
     $("#todo").innerHTML = th;
 
+    $("#sec-switch").style.display = isChild ? "none" : "";
+    $("#para-tired").style.display = isChild ? "none" : "";
+    $("#dim-note").textContent = isChild ? "分数越低，越是你在这个家感受到的日常。" : "分数越低，越是你孩子的日常。";
+
     show("#scr-result");
   }
 
   // ---------- 事件 ----------
+  els("#role-row .role-card").forEach(function(card){
+    card.addEventListener("click", function(){
+      state.role = card.getAttribute("data-role");
+      els("#role-row .role-card").forEach(function(c){ c.classList.remove("sel"); });
+      card.classList.add("sel");
+      var btn = $("#btn-start");
+      btn.disabled = false;
+      btn.textContent = state.role === "child" ? "开始 · 被养育者视角（60 题）" : "开始 · 管教者视角（60 题）";
+      checkResume();
+    });
+  });
+
   $("#btn-start").addEventListener("click", function(){
-    state = {idx:0, ans:{}};
+    if(!state.role) return;
+    state = {role:state.role, idx:0, ans:{}};
     save();
     renderSection();
     show("#scr-quiz");
@@ -662,7 +770,7 @@
   });
 
   $("#btn-again").addEventListener("click", function(){
-    state = {idx:0, ans:{}};
+    state = {role:state.role, idx:0, ans:{}};
     save();
     renderSection();
     show("#scr-quiz");
@@ -671,7 +779,8 @@
   $("#btn-copy").addEventListener("click", function(){
     if(!lastResult) return;
     var r = lastResult, lv = level(r.pct);
-    var t = "【你是一个合格的父母吗？· 自测结果】\n";
+    var roleLabel = state.role === "child" ? "被养育者视角" : "管教者视角";
+    var t = "【你是一个合格的父母吗？· 自测结果 · " + roleLabel + "】\n";
     t += "总分：" + r.pct + "/100（" + lv.name + "）\n";
     r.dims.forEach(function(d){ t += "· " + d.name + "：" + d.pct + "\n"; });
     if(r.reds.length){
@@ -720,8 +829,8 @@
 
   $("#btn-reset").addEventListener("click", function(e){
     e.preventDefault();
-    try{ localStorage.removeItem(STORE_KEY); }catch(err){}
-    state = {idx:0, ans:{}};
+    try{ localStorage.removeItem(storeKey()); localStorage.removeItem(STORE_KEY); }catch(err){}
+    state = {role:state.role, idx:0, ans:{}};
     $("#resume-line").style.display = "none";
   });
 
