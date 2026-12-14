@@ -18,6 +18,7 @@ The stance is stated plainly: this is a record, not a defence. No violent method
 ## Self-test page and recommendation card
 
 - 60-question self-test: https://dujeongil-galaxy.github.io/internet-addiction-camps/am-i-a-good-parent/ — ten behaviour questions in each of six dimensions, answers kept only in the browser. The questions are Chinese only for now: translating them would change their weight, so no other language versions yet. The page has a Source button.
+- 60-question boundary self-test: https://dujeongil-galaxy.github.io/internet-addiction-camps/soft-boundary-quiz/ — the same 60 questions, focused on rule consistency, giving in, material compensation, consequences, family alignment, and avoiding review: whether the rules you set actually hold. Answers stay in the browser, Chinese only for now.
 - Recommendation card: the home page carries a card for Breakout 13 (Steam App 2095300), not just a bare link. It is a 2023 full-motion-video interactive narrative game by ALT Lab, adapted from real events. Why: this record is written after the fact, while the game lets you make a choice from inside and breaks "for your own good" into procedures.
 
 ## Sections
@@ -43,6 +44,7 @@ Ships with `robots.txt`, `sitemap.xml`, `canonical`, `og:*`, and `Article` + `FA
 ```
 index.html                      Chinese source page (inline CSS, timeline, JSON-LD)
 am-i-a-good-parent/index.html   60-question self-test (Chinese only, Source button)
+soft-boundary-quiz/index.html   60-question boundary self-test (Chinese only, Source button)
 en/ ja/ ko/                     four-language static pages (built by i18n_build.py)
 scripts/i18n-data.tsv           four-language dictionary
 scripts/i18n_build.py           static page builder

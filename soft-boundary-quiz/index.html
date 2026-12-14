@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>你是不是太心软了？60 题自测 · 边界与教养一致性（不联网 · 不上传）</title>
+<meta name="description" content="60 道行为题，6 个维度：规则一致性、心软退让、物质补偿、后果承接、家庭口径、回避复盘。不问你爱不爱孩子，只看过去半年你把规矩守住了几次。答案只存在你自己的浏览器里。" />
+<meta name="keywords" content="心软,溺爱,孩子脾气,亲子边界,规矩,一致性,家庭教育,亲子关系,父母自测,情绪勒索,立规矩" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="双休购 ShuangxiuGo" />
+<link rel="canonical" href="https://dujeongil-galaxy.github.io/internet-addiction-camps/soft-boundary-quiz/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="双休购 ShuangxiuGo" />
+<meta property="og:title" content="你是不是太心软了？60 题自测 · 边界与教养一致性" />
+<meta property="og:description" content="每次心软，其实是在喂大孩子的脾气。这份卷子只看你把规矩守住了几次，答案不上传。" />
+<meta property="og:url" content="https://dujeongil-galaxy.github.io/internet-addiction-camps/soft-boundary-quiz/" />
+<meta property="og:locale" content="zh_CN" />
+<meta name="twitter:card" content="summary">
+<meta name="twitter:url" content="https://dujeongil-galaxy.github.io/internet-addiction-camps/soft-boundary-quiz/" />
+<meta name="theme-color" content="#1a1a1a" />
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --ink:#1a1a1a;
+    --ink2:#3f4247;
+    --mut:#82868c;
+    --line:#e2ded6;
+    --bg:#f7f5f0;
+    --card:#fff;
+    --accent:#9b2226;
+    --gold:#c8a27a;
+  }
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+    line-height:1.9;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:800px;margin:0 auto;padding:0 20px 80px}
+
+  header.hero{background:var(--ink);color:#fff;padding:56px 20px 48px}
+  .hero-inner{max-width:800px;margin:0 auto}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.16em;color:var(--gold);
+    border:1px solid rgba(200,162,122,.45);border-radius:2px;padding:4px 10px;margin-bottom:20px}
+  h1{margin:0 0 16px;font-size:clamp(25px,5vw,38px);line-height:1.35;font-weight:800;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:#d98b6a}
+  .sub{margin:0;color:#a9a9a9;font-size:15px;max-width:660px}
+  .meta{margin-top:16px;font-size:12.5px;color:#7d7d7d;letter-spacing:.04em}
+
+  .screen{display:none}
+  .screen.active{display:block}
+
+  .verdict{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:24px 24px;margin:-24px 0 40px;box-shadow:0 12px 30px -24px rgba(0,0,0,.5)}
+  .verdict p{margin:0;color:var(--ink2);font-size:15px}
+  .verdict p+p{margin-top:12px}
+  .verdict b{color:var(--accent)}
+
+  h2.sec{font-size:19px;margin:44px 0 6px;letter-spacing:-.2px}
+  h2.sec .num{display:inline-block;min-width:26px;font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.06em;margin-right:6px}
+  .sec-note{margin:0 0 18px;color:var(--mut);font-size:14px}
+  p{margin:0 0 13px}
+  ul,ol{margin:0 0 16px;padding-left:22px}
+  li{margin-bottom:9px}
+  .muted{color:var(--mut);font-size:13.5px}
+
+  .dims{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 24px}
+  .dimcard{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+  .dimcard b{display:block;font-size:14.5px;margin-bottom:4px}
+  .dimcard span{font-size:13px;color:var(--mut);line-height:1.7}
+
+  .series{margin:18px 0 6px}
+  .series-tag{display:inline-block;font-size:12px;letter-spacing:.14em;color:var(--mut);margin-bottom:8px}
+  .series-card{display:block;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+    padding:15px 18px;text-decoration:none;color:var(--ink);border-radius:3px;transition:.16s}
+  .series-card:hover{border-color:var(--gold);background:#fff}
+  .series-card b{display:block;font-size:15px;margin-bottom:4px;color:var(--ink)}
+  .series-card span{font-size:13.5px;color:var(--ink2);line-height:1.7}
+
+  .btn{display:inline-block;border:0;cursor:pointer;font-family:inherit;
+    background:var(--ink);color:#fff;font-size:16px;font-weight:700;
+    padding:14px 34px;border-radius:3px;letter-spacing:.04em;transition:.18s}
+  .btn:hover{background:#000}
+  .btn.ghost{background:transparent;color:var(--ink2);border:1px solid var(--line);font-weight:600;font-size:14px;padding:11px 20px}
+  .btn.ghost:hover{background:#fff;border-color:var(--gold)}
+  .btn:disabled{background:#c9c6c0;cursor:not-allowed}
+  .center{text-align:center}
+
+  .notice{margin:32px 0 0;padding:16px 18px;background:#fbf7ef;border:1px solid #e8dcc8;
+    font-size:13px;color:#6b6355;line-height:1.85}
+
+  /* 答题区 */
+  .qbar{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.95);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);padding:12px 0 10px;margin-bottom:22px}
+  .qbar-in{max-width:800px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:14px}
+  .qbar-t{font-size:13px;color:var(--ink2);font-weight:700;white-space:nowrap}
+  .qbar-t span{color:var(--mut);font-weight:400}
+  .track{flex:1;height:4px;background:#e6e2da;border-radius:2px;overflow:hidden}
+  .fill{height:100%;width:0;background:var(--accent);transition:width .3s}
+
+  .q{background:var(--card);border:1px solid var(--line);padding:16px 18px 14px;margin-bottom:11px}
+  .q.answered{border-color:#d9d3c7}
+  .qt{font-size:15px;line-height:1.75;color:var(--ink);margin-bottom:12px}
+  .qt i{font-style:normal;color:var(--mut);font-size:12.5px;margin-right:6px;font-variant-numeric:tabular-nums}
+  .opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .opt{font-size:12.5px;padding:9px 2px;border:1px solid var(--line);background:#fbfaf6;border-radius:3px;
+    cursor:pointer;text-align:center;color:var(--ink2);user-select:none;transition:.14s;line-height:1.4}
+  .opt:hover{border-color:var(--gold);color:var(--ink)}
+  .opt.sel{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+  .nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:22px 0 0;flex-wrap:wrap}
+  .nav .left{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* 结果 */
+  .scorebox{background:var(--ink);color:#fff;padding:34px 26px;margin:0 0 8px;text-align:center}
+  .scorebox .lv{font-size:12px;letter-spacing:.2em;color:var(--gold);margin-bottom:10px}
+  .scorebox .big{font-family:Georgia,serif;font-size:64px;line-height:1;font-weight:700}
+  .scorebox .big small{font-size:20px;color:#8e8e8e;font-weight:400}
+  .scorebox .say{margin:16px auto 0;max-width:560px;font-size:14.5px;color:#cfcfcf;line-height:1.85}
+  .scorebox.red{border-bottom:4px solid var(--accent)}
+
+  .bars{margin:26px 0 6px}
+  .bar{margin-bottom:14px}
+  .bar .bh{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px}
+  .bar .bh b{font-weight:700}
+  .bar .bh em{font-style:normal;color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums}
+  .bar .bt{height:7px;background:#eae6de;border-radius:4px;overflow:hidden}
+  .bar .bf{height:100%;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .lvl-ok{background:#4b7b62}
+  .lvl-mid{background:#c08a3e}
+  .lvl-low{background:var(--accent)}
+
+  .dimfb{background:var(--card);border:1px solid var(--line);padding:16px 18px;margin-bottom:10px}
+  .dimfb h4{margin:0 0 6px;font-size:15px}
+  .dimfb h4 span{font-size:12px;font-weight:400;color:var(--mut);margin-left:8px}
+  .dimfb p{margin:0;font-size:14px;color:var(--ink2)}
+  .dimfb p+p{margin-top:8px}
+
+  .redline{border:1px solid #e3c9c0;background:#fdf6f4;border-left:4px solid var(--accent);padding:18px 20px;margin:24px 0}
+  .redline h3{margin:0 0 10px;font-size:16px;color:var(--accent)}
+  .redline ul{margin:0;padding-left:20px}
+  .redline li{font-size:14px;color:#6d4038;margin-bottom:8px}
+
+  .todo{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin:22px 0}
+  .todo h3{margin:0 0 12px;font-size:16px}
+  .todo ol{margin:0;padding-left:20px}
+  .todo li{font-size:14.5px;color:var(--ink2);margin-bottom:10px}
+  .todo b{color:var(--ink)}
+
+  blockquote{margin:22px 0;padding:4px 0 4px 20px;border-left:3px solid var(--gold);color:var(--ink2);font-size:15px}
+  blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--mut)}
+
+  footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);line-height:1.8}
+  footer a{color:var(--mut)}
+  .home{display:inline-block;margin-bottom:14px;font-size:12.5px;color:var(--mut);text-decoration:none}
+  .home:hover{color:var(--accent)}
+
+  @media (max-width:560px){
+    .dims{grid-template-columns:1fr}
+    .opt{font-size:11px;padding:9px 0}
+    .scorebox .big{font-size:52px}
+    .wrap{padding:0 16px 64px}
+  }
+  @media print{
+    header.hero,.qbar,.nav,.btn,.home{display:none!important}
+    body{background:#fff}
+    .scorebox{background:#fff;color:#000;border:1px solid #000}
+    .scorebox .say,.scorebox .big small{color:#333}
+  }
+  .local-note{margin-top:10px;font-size:12px;color:#7d7d7d;letter-spacing:.02em}
+  .repo-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .repo-bar a{display:inline-block;padding:4px 10px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#d7d7d7;font-size:12px;line-height:1.5;text-decoration:none}
+  .repo-bar a:hover{border-color:var(--gold);color:var(--gold)}
+  .repo-bar a.src{border-color:var(--gold);color:var(--gold);font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="kicker">专题自测 · 60 题</span>
+    <h1>你是不是<em>太心软</em>了？</h1>
+    <p class="sub">「每次心软，其实是在喂大孩子的脾气。」这份卷子不评你爱不爱孩子——几乎所有人都答爱。它只看一件事：过去半年，你定下的规矩，到底守住了几次。</p>
+    <p class="meta">不联网 · 不上传 · 答案只存在你自己的浏览器里</p>
+    <p class="local-note">题目暂只提供中文版——翻译会改掉问题的分量；主站其他页面支持中英日韩。</p>
+    <nav class="repo-bar" aria-label="Repository / 源码">
+      <a href="../">返回案件记录</a>
+      <a href="../am-i-a-good-parent/">另一套自测 · 合格父母</a>
+      <a class="src" href="https://github.com/dujeongil-galaxy/internet-addiction-camps" target="_blank" rel="noopener">源码</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ 首页 ============ -->
+<section class="screen active" id="scr-intro">
+
+  <div class="verdict">
+    <p>心软本身不是缺点，它说明你舍不得让孩子难过。问题只在于：<b>你的体谅是建立在清晰的规矩上，还是被他的情绪牵着走</b>。这份卷子不问态度，只问你实际怎么做的。</p>
+    <p>孩子脾气大不大，很多时候不是天生的，是一次次「闹一闹就有」练出来的。<b>你今天让出去的每一步，都会变成他下次试探的起点。</b></p>
+  </div>
+
+  <div class="series">
+    <span class="series-tag">同系列自测</span>
+    <a class="series-card" href="../am-i-a-good-parent/">
+      <b>你是一个合格的父母吗？</b>
+      <span>60 题底子卷：情绪、倾听、边界、尊重、诚实、自省六个维度，先看整体，再来这份看边界守不守得住。</span>
+    </a>
+  </div>
+
+  <h2 class="sec"><span class="num">01</span>考什么</h2>
+  <p class="sec-note">六个维度，各 10 题。分数低的，就是边界最先松动的地方。</p>
+  <div class="dims">
+    <div class="dimcard"><b>规则一致性</b><span>规矩事先说清，前后标准一致，还是随心情变。</span></div>
+    <div class="dimcard"><b>心软退让</b><span>哭闹、哀求、场面压力之下，你会不会改口。</span></div>
+    <div class="dimcard"><b>物质与情绪补偿</b><span>用买东西、给钱换安静，还是先把道理讲清楚。</span></div>
+    <div class="dimcard"><b>后果承接</b><span>自然后果让他自己承担，还是你立刻跑去兜底。</span></div>
+    <div class="dimcard"><b>家庭口径</b><span>大人之间是不是一个管、一个护，互相拆台。</span></div>
+    <div class="dimcard"><b>回避与复盘</b><span>怕闹僵而回避冲突，事后有没有回头补边界。</span></div>
+  </div>
+
+  <h2 class="sec"><span class="num">02</span>怎么答</h2>
+  <ul>
+    <li>五个选项：<b>完全不是 / 不太是 / 说不清 / 比较是 / 完全是</b>。按<b>过去半年</b>的真实情况答，不按「我应该」答。</li>
+    <li>有些题是<b>反向</b>的（描述的是失守做法），混在中间，答之前先读完整句。</li>
+    <li>标了 <b>红线</b> 的题不进总分算法：只要触发，总分直接不作数——那些不是扣分项，是一票否决。</li>
+    <li>还没当父母也能做：把「孩子」换成「你将来那个孩子」，很多题你心里其实已经有答案了。</li>
+  </ul>
+
+  <p class="center" style="margin-top:30px">
+    <button class="btn" id="btn-start">开始 · 60 题（约 8 分钟）</button>
+  </p>
+  <p class="center muted" id="resume-line" style="display:none">
+    检测到上次没做完的记录 · <a href="#" id="btn-resume" style="color:#9b2226">继续</a> ｜ <a href="#" id="btn-reset" style="color:#82868c">清空重来</a>
+  </p>
+
+  <div class="notice">
+    <b>关于这份测试的边界：</b>它不是心理量表，没有经过信效度检验，不能作为诊断，也不能拿来给别人定罪。它的用处只有一个——逼你在一些平时会绕过去的问题上停留三秒钟。<br />
+    如果你在某些条目上「不敢选真实答案」，那本身就是结果的一部分。
+  </div>
+</section>
+
+<!-- ============ 答题 ============ -->
+<section class="screen" id="scr-quiz">
+  <div class="qbar">
+    <div class="qbar-in">
+      <div class="qbar-t" id="qbar-t">第一部分<span> · 规则一致性</span></div>
+      <div class="track"><div class="fill" id="qfill"></div></div>
+    </div>
+  </div>
+  <div id="qlist"></div>
+  <div class="nav">
+    <div class="left">
+      <button class="btn ghost" id="btn-prev">上一部分</button>
+      <button class="btn ghost" id="btn-quit">先放下</button>
+    </div>
+    <button class="btn" id="btn-next" disabled>下一部分</button>
+  </div>
+  <p class="muted" id="hint" style="margin-top:14px">把这一部分的 10 题都选完，才能继续。</p>
+</section>
+
+<!-- ============ 结果 ============ -->
+<section class="screen" id="scr-result">
+  <a class="home" href="../">← 回到「戒网瘾学校之后」</a>
+  <a class="home" href="../am-i-a-good-parent/" style="margin-left:14px">另一套自测：你是一个合格的父母吗？</a>
+
+  <div class="scorebox" id="scorebox">
+    <div class="lv" id="lv-text">测评结果</div>
+    <div class="big"><span id="score-num">0</span><small> / 100</small></div>
+    <p class="say" id="score-say"></p>
+  </div>
+
+  <div id="redbox"></div>
+
+  <h2 class="sec"><span class="num">03</span>六个维度</h2>
+  <p class="sec-note">分数越低，越是你家日常正在发生的事。</p>
+  <div class="bars" id="bars"></div>
+
+  <h2 class="sec"><span class="num">04</span>逐项说明</h2>
+  <div id="dimfbs"></div>
+
+  <h2 class="sec"><span class="num">05</span>先改这一件事</h2>
+  <div class="todo" id="todo"></div>
+
+  <blockquote>
+    规矩最伤人的不是严，而是不稳定。孩子记不住你答应过什么，只记得哪一次哭就能赢。
+    <cite>—— 这份自测的基本判断</cite>
+  </blockquote>
+
+  <p>边界立不住，最后往往不是孩子无法无天，而是<b>家长越来越累、情绪越来越差</b>：每一次妥协都要事后后悔，每一场哭闹都要重新谈判。清楚而稳定的拒绝，反而比心软的迁就更省力气。</p>
+
+  <h2 class="sec"><span class="num">06</span>换个视角再答一遍</h2>
+  <p>把这 60 题原样念给你的孩子听，只把主语换一下——「我爸/我妈会……」——让他来选。你不需要他把分数说出口，你只要看他哪几题停得最久。</p>
+  <p class="muted">如果两份卷子的分数差超过 20 分，那份低的才是真的。</p>
+
+  <div class="nav" style="margin-top:26px">
+    <div class="left">
+      <button class="btn ghost" id="btn-copy">复制结果文本</button>
+      <button class="btn ghost" id="btn-print">打印 / 存 PDF</button>
+    </div>
+    <button class="btn" id="btn-again">重新测一次</button>
+  </div>
+
+  <footer>
+    <p>© 双休购 ShuangxiuGo · 本页为本地自测草稿，非心理诊断，不构成任何法律或医疗意见。页面不联网、不埋点，答案只保存在你本机浏览器。</p>
+  </footer>
+</section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORE_KEY = "softboundary.quiz.v1";
+
+  var DIMS = [
+    {id:"rule",   name:"规则一致性"},
+    {id:"yield",  name:"心软退让"},
+    {id:"bribe",  name:"物质与情绪补偿"},
+    {id:"conseq", name:"后果承接"},
+    {id:"aligned",name:"家庭口径"},
+    {id:"avoid",  name:"回避与复盘"}
+  ];
+
+  // rev: true 表示"越符合越差"
+  // red: 触发红线时的说明文字
+  var QS = [
+    // ---------- 1 规则一致性 ----------
+    {d:"rule", rev:false, t:"家里的规矩是事先说清楚的，不是我当天心情临时定的。"},
+    {d:"rule", rev:false, t:"我定的规矩，孩子做到做不到，前后标准基本一致。"},
+    {d:"rule", rev:false, t:"立规矩前我会想清楚自己能不能守，做不到的我不许。"},
+    {d:"rule", rev:false, t:"同一件事，我不会今天允许、明天又禁止。"},
+    {d:"rule", rev:false, t:"答应过的限制（玩多久、买不买），说不行就是不行。"},
+    {d:"rule", rev:false, t:"规矩被打破后，处理方式是提前说好的后果，不是我临场发火。"},
+    {d:"rule", rev:false, t:"我会定期回看哪些规矩已经名存实亡，要么改掉、要么认真执行。"},
+    {d:"rule", rev:true,  t:"规矩主要用来管孩子，我自己不受同样约束。"},
+    {d:"rule", rev:true,  t:"定好的规矩，常因为嫌麻烦、嫌闹就放过了。"},
+    {d:"rule", rev:true,  red:"家里没有一条能稳定执行的规矩，全看当天谁心软。", t:"家里没有一条能稳定执行的规矩，全看当天谁心软。"},
+
+    // ---------- 2 心软退让 ----------
+    {d:"yield", rev:true,  t:"孩子一哭、一哀求、一闹，我就答应原本已经拒绝的事。"},
+    {d:"yield", rev:true,  t:"我嘴上说「最后一次」，但同样的破例已经发生很多次。"},
+    {d:"yield", rev:true,  t:"为了让他别哭、别闹，我会在商场、餐厅当众让步。"},
+    {d:"yield", rev:true,  t:"孩子发脾气之后，只要他稍软下来，我就忘了之前的约定。"},
+    {d:"yield", rev:true,  t:"我分不清「体谅他」和「被他的脾气拿捏」。"},
+    {d:"yield", rev:true,  t:"孩子拿「你不爱我了」来要挟时，我会妥协。"},
+    {d:"yield", rev:true,  t:"我担心孩子对我有意见，所以尽量不拒绝他。"},
+    {d:"yield", rev:true,  red:"孩子只要哭闹就能得到想要的东西，这一招基本次次有效。", t:"孩子只要哭闹就能得到他想要的东西，这一招基本次次有效。"},
+    {d:"yield", rev:false, t:"拒绝之后，我能接住他的难过，而不是为了让他立刻停止难过就改口。"},
+    {d:"yield", rev:false, t:"我拒绝时态度平稳，不骂他，也不被他的情绪带走。"},
+
+    // ---------- 3 物质与情绪补偿 ----------
+    {d:"bribe", rev:true,  t:"孩子闹完，我常用买东西、给钱、点外卖来哄。"},
+    {d:"bribe", rev:true,  t:"我用奖励换他安静，而不是先把道理和边界讲清楚。"},
+    {d:"bribe", rev:true,  t:"孩子撒泼达成目的后，我事后没有补回这个边界。"},
+    {d:"bribe", rev:true,  t:"我觉得「给他花钱」就算尽到了管教责任。"},
+    {d:"bribe", rev:true,  t:"规矩让步和物质补偿搅在一起，我自己也说不清用了哪一种。"},
+    {d:"bribe", rev:true,  t:"我怕孩子觉得我抠门，所以宁愿多给东西。"},
+    {d:"bribe", rev:true,  t:"孩子要的东西，常在他没付出任何努力的情况下就满足。"},
+    {d:"bribe", rev:true,  t:"我用钱或东西堵住他的抱怨和情绪。"},
+    {d:"bribe", rev:true,  red:"我长期用给钱、买东西来代替陪伴和立规矩。", t:"我长期用给钱、买东西来代替陪伴和立规矩。"},
+    {d:"bribe", rev:false, t:"物质奖励和日常需求分得开，不是用来压情绪的。"},
+
+    // ---------- 4 后果承接 ----------
+    {d:"conseq", rev:true,  t:"孩子忘带东西、搞砸事，我立刻跑去替他收拾补救。"},
+    {d:"conseq", rev:true,  red:"孩子任何选择的后果，我都不会让他自己承担。", t:"孩子任何选择的后果，我都不会让他自己承担。"},
+    {d:"conseq", rev:true,  t:"自然后果（迟到、丢钱、作业没写）我都替他兜住。"},
+    {d:"conseq", rev:true,  t:"我怕他吃亏，所以不让他体验自己选择的后果。"},
+    {d:"conseq", rev:true,  t:"犯错之后我替他找理由、找台阶，而不是让他面对结果。"},
+    {d:"conseq", rev:true,  t:"他承担后果时我忍不住心软，半途把他捞出来。"},
+    {d:"conseq", rev:true,  t:"我把「不让他受一点委屈」当成保护。"},
+    {d:"conseq", rev:false, t:"孩子自己选择带来的后果，我让他先承受，再一起复盘。"},
+    {d:"conseq", rev:false, t:"我会帮他想办法，但不替他把责任抹掉。"},
+    {d:"conseq", rev:false, t:"我分得清哪些危险必须保护，哪些可以让他试错。"},
+
+    // ---------- 5 家庭口径 ----------
+    {d:"aligned", rev:true,  t:"我和配偶、老人对同一件事，一个管一个护。"},
+    {d:"aligned", rev:true,  t:"孩子在场时，大人之间互相拆台、否定对方的规矩。"},
+    {d:"aligned", rev:true,  t:"老人护着孩子，我当场不便发作，事后又埋怨。"},
+    {d:"aligned", rev:true,  t:"我在孩子面前说配偶或老人「说了不算」。"},
+    {d:"aligned", rev:true,  t:"两边规则不一致，孩子已经学会挑对自己有利的那边。"},
+    {d:"aligned", rev:false, t:"重大规矩我们事前统一口径，不当着孩子争论。"},
+    {d:"aligned", rev:false, t:"大人意见不一致时，先私下沟通，再给孩子一致说法。"},
+    {d:"aligned", rev:false, t:"我不在孩子面前贬低另一方的管教。"},
+    {d:"aligned", rev:false, t:"老人临时让步时，我事后会补齐边界，而不是默认算了。"},
+    {d:"aligned", rev:false, t:"我会和家人明确：谁在场，谁的口径算数。"},
+
+    // ---------- 6 回避与复盘 ----------
+    {d:"avoid", rev:true,  t:"为了避免闹僵，我常把该立的规矩咽回去。"},
+    {d:"avoid", rev:true,  t:"冲突一升级我就回避，问题悬着不处理。"},
+    {d:"avoid", rev:true,  t:"事后我很少回想：这次我是不是又心软让步了。"},
+    {d:"avoid", rev:true,  t:"同样的亲子冲突反复发生，我却没有总结过原因。"},
+    {d:"avoid", rev:true,  t:"我把「孩子没跟我对着干」当成管教成功。"},
+    {d:"avoid", rev:true,  t:"我不敢跟孩子谈界限，怕破坏关系。"},
+    {d:"avoid", rev:false, t:"冲突过后我会复盘：哪一步是我退让了，为什么。"},
+    {d:"avoid", rev:false, t:"我知道适度的冲突不伤关系，一味回避才伤。"},
+    {d:"avoid", rev:false, t:"我能和孩子平静地讨论「这件事为什么不行」。"},
+    {d:"avoid", rev:false, t:"事后我会补谈当时没立住的边界。"}
+  ];
+
+  var OPTS = ["完全不是","不太是","说不清","比较是","完全是"];
+
+  var SAY = {
+    A:"边界相对稳。你给的体谅建立在清晰规矩上，孩子知道你的拒绝是认真的，不会把发脾气当成筹码。",
+    B:"大体有原则。少数几处容易在哭闹和场面压力下破例——这些缺口，孩子摸得比你清楚。",
+    C:"边界已经松动。你心软的次数开始多于守住的次数，孩子正在学到「闹一闹就有」。",
+    D:"边界基本守不住。规矩更多是说给孩子听的，脾气和场面才是家里真正通行的规则。",
+    E:"系统性失守。这不是一次两次心软，而是孩子已经学会用情绪控制局面——长期下去，最累的是你，最任性的是他。"
+  };
+
+  var DIM_TXT = {
+    rule:{
+      low:"规矩在你家是一纸空文。孩子不需要记住约定，只需要记住谁心软、什么时候闹最有效。",
+      mid:"大方向有规矩，但执行时紧时松。孩子对这种不一致特别敏感，会专门挑你松的时候开口。",
+      high:"你的规矩前后一致。孩子能预期什么是可以的、什么不行，这种确定感本身就是安全感。"
+    },
+    yield:{
+      low:"孩子的情绪是你家最硬的通货。哭、闹、哀求、说你不爱他，都能兑换到让步。",
+      mid:"多数时候能拒绝，但场面一难看、他一掉眼泪，你就容易改口。孩子正在反复测试这条线。",
+      high:"你能体谅他的难过，同时不让步。这两件事不矛盾，也是最难练出来的分寸。"
+    },
+    bribe:{
+      low:"你在用东西替代陪伴和规矩。关系被物质填满了，边界却没有立起来。",
+      mid:"哄孩子时常用奖励，但还没到长期替代管教的程度。分清「奖励」和「堵嘴」是接下来要做的。",
+      high:"物质只用来表达需求和鼓励，不用来压情绪。孩子不会把「哭闹」和「得到东西」连在一起。"
+    },
+    conseq:{
+      low:"孩子没机会承担任何后果。他学会的不是为选择负责，而是「反正有人兜底」。",
+      mid:"小事上能让他试错，真出问题时还是忍不住捞他一把。后果只要半途撤回，就等于没发生过。",
+      high:"你保护危险，也允许他试错。他在承担后果的过程里，慢慢学会了为自己的选择负责。"
+    },
+    aligned:{
+      low:"大人各说各话，孩子站在最有利的那一边。规矩在这个环境里没有办法真正落地。",
+      mid:"大方向能统一，但老人或配偶偶尔拆台，你当时没接住。口径不一致，孩子第一时间就会发现。",
+      high:"你们在孩子面前是一套说法。有分歧先私下谈，这让规矩有了真正的权威。"
+    },
+    avoid:{
+      low:"冲突被压下去了，没有被解决。同样的事会一遍遍重演，而且一次比一次更难谈。",
+      mid:"事后偶尔会想，但很少真正复盘。你记得自己累，却没记下到底是哪一步让出去的。",
+      high:"你愿意在冲突之后回头补谈。关系不是靠回避冲突维持的，是靠每次把话说清楚。"
+    }
+  };
+
+  var TODO = {
+    rule:"这周挑一条已经名存实亡的规矩，二选一：要么认真执行一周，要么明确删掉。不许再留一条谁都不当真的规矩。",
+    yield:"下次他哭闹要东西时，先不表态，只说「我听到你很难过，我们等你平静下来再说」。把让步和他的哭声之间的链接先断开。",
+    bribe:"把「哄东西」和「奖励」分开列一张单子：哪些是日常需求，哪些是用来堵情绪的。后者这周开始停掉。",
+    conseq:"找一件你一直在替他兜底的小事，这次让他自己承担后果，事后只陪他复盘，不替他补救。",
+    aligned:"和家人坐下来对一遍最常起冲突的三条规矩，定下统一口径；谁在场，谁按这套说，不当面拆台。",
+    avoid:"写下最近三次让你后悔的心软：每次先写「我哪一步让了」，再写「他当时做了什么」。顺序不能反。"
+  };
+
+  var state = {idx:0, ans:{}};
+  var lastResult = null;
+
+  // ---------- 工具 ----------
+  function $(s){ return document.querySelector(s); }
+  function els(s, root){ return Array.prototype.slice.call((root || document).querySelectorAll(s)); }
+  function show(id){
+    els(".screen").forEach(function(el){ el.classList.remove("active"); });
+    $(id).classList.add("active");
+    window.scrollTo({top:0,behavior:"instant"});
+  }
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return null;
+      var o = JSON.parse(raw);
+      if(!o || !o.ans) return null;
+      return o;
+    }catch(e){ return null; }
+  }
+  function save(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  // ---------- 渲染答题 ----------
+  function renderSection(){
+    var dim = DIMS[state.idx];
+    var start = state.idx * 10;
+    $("#qbar-t").innerHTML = "第 " + (state.idx+1) + " 部分<span> · " + dim.name + "</span>";
+    $("#qfill").style.width = (state.idx / DIMS.length * 100) + "%";
+
+    var html = "";
+    for(var i=0;i<10;i++){
+      var qi = start + i;
+      var q = QS[qi];
+      var cur = state.ans[qi];
+      html += '<div class="q' + (cur !== undefined ? " answered" : "") + '" data-q="' + qi + '">';
+      html += '<div class="qt"><i>' + (qi+1) + ".</i>" + q.t + "</div><div class=\"opts\">";
+      for(var v=0; v<5; v++){
+        html += '<div class="opt' + (cur === v ? " sel" : "") + '" data-v="' + v + '">' + OPTS[v] + "</div>";
+      }
+      html += "</div></div>";
+    }
+    $("#qlist").innerHTML = html;
+
+    els("#qlist .opt").forEach(function(el){
+      el.addEventListener("click", function(){
+        var box = el.closest(".q");
+        var qi = parseInt(box.getAttribute("data-q"),10);
+        var v = parseInt(el.getAttribute("data-v"),10);
+        state.ans[qi] = v;
+        els(".opt", box).forEach(function(o){ o.classList.remove("sel"); });
+        el.classList.add("sel");
+        box.classList.add("answered");
+        save();
+        updateNav();
+      });
+    });
+
+    $("#btn-prev").textContent = state.idx === 0 ? "返回首页" : "上一部分";
+    $("#btn-next").textContent = state.idx === DIMS.length - 1 ? "看结果" : "下一部分";
+    updateNav();
+  }
+
+  function sectionDone(){
+    for(var i=state.idx*10; i<state.idx*10+10; i++){
+      if(state.ans[i] === undefined) return false;
+    }
+    return true;
+  }
+  function updateNav(){
+    var ok = sectionDone();
+    $("#btn-next").disabled = !ok;
+    $("#hint").textContent = ok ? "都选完了，可以继续。" : "把这一部分的 10 题都选完，才能继续。";
+  }
+
+  // ---------- 计分 ----------
+  function compute(){
+    var dimScores = {};
+    DIMS.forEach(function(d){ dimScores[d.id] = {got:0, max:0}; });
+    var reds = [];
+    var total = 0, max = 0;
+
+    QS.forEach(function(q, i){
+      var v = state.ans[i];
+      if(v === undefined) v = 2;
+      var s = q.rev ? (4 - v) : v;
+      dimScores[q.d].got += s;
+      dimScores[q.d].max += 4;
+      total += s; max += 4;
+      if(q.red && q.rev && v >= 3) reds.push(q.red);
+    });
+
+    var pct = Math.round(total / max * 100);
+    var dims = DIMS.map(function(d){
+      return {id:d.id, name:d.name, pct: Math.round(dimScores[d.id].got / dimScores[d.id].max * 100)};
+    });
+    return {pct:pct, dims:dims, reds:reds};
+  }
+
+  function level(pct){
+    if(pct >= 85) return {k:"A", name:"边界较稳"};
+    if(pct >= 70) return {k:"B", name:"大体有原则"};
+    if(pct >= 55) return {k:"C", name:"边界松动"};
+    if(pct >= 40) return {k:"D", name:"边界守不住"};
+    return {k:"E", name:"系统性失守"};
+  }
+
+  function renderResult(){
+    var r = compute();
+    lastResult = r;
+    var lv = level(r.pct);
+
+    $("#score-num").textContent = r.pct;
+    $("#lv-text").textContent = lv.name;
+
+    var say = SAY[lv.k];
+    if(r.reds.length){
+      say = "总分" + r.pct + "不作数——你触发了 " + r.reds.length + " 条红线。" + say;
+    }
+    $("#score-say").textContent = say;
+    $("#scorebox").className = "scorebox" + (r.reds.length ? " red" : "");
+
+    // 红线
+    if(r.reds.length){
+      var h = '<div class="redline"><h3>红线项 · ' + r.reds.length + " 条</h3><ul>";
+      r.reds.forEach(function(t){ h += "<li>" + t + "</li>"; });
+      h += '</ul><p style="margin:12px 0 0;font-size:13.5px;color:#8a5a51;line-height:1.8">这些不是「扣分」，是另外一套评价：它们说明边界已经系统性失守，而不是某一次心软。哪怕只有一条，也建议先把它当成需要立刻处理的事，而不是一个分数。</p></div>';
+      $("#redbox").innerHTML = h;
+    } else {
+      $("#redbox").innerHTML = "";
+    }
+
+    // 条形
+    var bh = "";
+    r.dims.forEach(function(d){
+      var cls = d.pct >= 75 ? "lvl-ok" : (d.pct >= 50 ? "lvl-mid" : "lvl-low");
+      bh += '<div class="bar"><div class="bh"><b>' + d.name + "</b><em>" + d.pct + " 分</em></div>";
+      bh += '<div class="bt"><div class="bf ' + cls + '" data-w="' + d.pct + '"></div></div></div>';
+    });
+    $("#bars").innerHTML = bh;
+    setTimeout(function(){
+      els("#bars .bf").forEach(function(el){ el.style.width = el.getAttribute("data-w") + "%"; });
+    }, 60);
+
+    // 逐项
+    var fh = "";
+    r.dims.forEach(function(d){
+      var band = d.pct >= 75 ? "high" : (d.pct >= 50 ? "mid" : "low");
+      var label = band === "high" ? "较稳" : (band === "mid" ? "有缺口" : "明显不足");
+      fh += '<div class="dimfb"><h4>' + d.name + '<span>' + d.pct + " 分 · " + label + "</span></h4>";
+      fh += "<p>" + DIM_TXT[d.id][band] + "</p></div>";
+    });
+    $("#dimfbs").innerHTML = fh;
+
+    // 建议
+    var sorted = r.dims.slice().sort(function(a,b){ return a.pct - b.pct; });
+    var th = '<h3>从这两处下手，比全面改造有用</h3><ol>';
+    th += "<li><b>" + sorted[0].name + "（" + sorted[0].pct + " 分）</b><br>" + TODO[sorted[0].id] + "</li>";
+    th += "<li><b>" + sorted[1].name + "（" + sorted[1].pct + " 分）</b><br>" + TODO[sorted[1].id] + "</li>";
+    if(r.reds.length){
+      th += "<li><b>先处理红线项</b><br>上面列出的每一条，都值得单独拿出来处理：先停掉已经被当作手段的那条路径，再谈怎么立规矩。这一条排在所有方法之前。</li>";
+    } else {
+      th += "<li><b>把这份答案保存好，一年后再答一次</b><br>分数变没变不重要，重要的是你还记不记得当时哪一题最难选。</li>";
+    }
+    th += "</ol>";
+    $("#todo").innerHTML = th;
+
+    show("#scr-result");
+  }
+
+  // ---------- 事件 ----------
+  $("#btn-start").addEventListener("click", function(){
+    state = {idx:0, ans:{}};
+    save();
+    renderSection();
+    show("#scr-quiz");
+  });
+
+  $("#btn-next").addEventListener("click", function(){
+    if(!sectionDone()) return;
+    if(state.idx === DIMS.length - 1){
+      $("#qfill").style.width = "100%";
+      save();
+      renderResult();
+    } else {
+      state.idx++;
+      save();
+      renderSection();
+      window.scrollTo({top:0,behavior:"instant"});
+    }
+  });
+
+  $("#btn-prev").addEventListener("click", function(){
+    if(state.idx === 0){ show("#scr-intro"); checkResume(); return; }
+    state.idx--;
+    save();
+    renderSection();
+    window.scrollTo({top:0,behavior:"instant"});
+  });
+
+  $("#btn-quit").addEventListener("click", function(){
+    save();
+    show("#scr-intro");
+    checkResume();
+  });
+
+  $("#btn-again").addEventListener("click", function(){
+    state = {idx:0, ans:{}};
+    save();
+    renderSection();
+    show("#scr-quiz");
+  });
+
+  $("#btn-copy").addEventListener("click", function(){
+    if(!lastResult) return;
+    var r = lastResult, lv = level(r.pct);
+    var t = "【你是不是太心软了？· 自测结果】\n";
+    t += "总分：" + r.pct + "/100（" + lv.name + "）\n";
+    r.dims.forEach(function(d){ t += "· " + d.name + "：" + d.pct + "\n"; });
+    if(r.reds.length){
+      t += "\n红线项 " + r.reds.length + " 条：\n";
+      r.reds.forEach(function(x){ t += "- " + x + "\n"; });
+    }
+    t += "\n（60 题行为自测，非心理诊断 · 本地草稿）";
+    var ta = document.createElement("textarea");
+    ta.value = t;
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+    var btn = this;
+    btn.textContent = "已复制";
+    setTimeout(function(){ btn.textContent = "复制结果文本"; }, 1600);
+  });
+
+  $("#btn-print").addEventListener("click", function(){ window.print(); });
+
+  function checkResume(){
+    var o = load();
+    var line = $("#resume-line");
+    if(o && o.ans && Object.keys(o.ans).length){
+      line.style.display = "block";
+    } else {
+      line.style.display = "none";
+    }
+  }
+
+  $("#btn-resume").addEventListener("click", function(e){
+    e.preventDefault();
+    var o = load();
+    if(!o) return;
+    state = o;
+    if(typeof state.idx !== "number") state.idx = 0;
+    for(var i=0;i<DIMS.length;i++){
+      var done = true;
+      for(var k=i*10;k<i*10+10;k++){ if(state.ans[k] === undefined){ done = false; break; } }
+      if(!done){ state.idx = i; break; }
+    }
+    renderSection();
+    show("#scr-quiz");
+  });
+
+  $("#btn-reset").addEventListener("click", function(e){
+    e.preventDefault();
+    try{ localStorage.removeItem(STORE_KEY); }catch(err){}
+    state = {idx:0, ans:{}};
+    $("#resume-line").style.display = "none";
+  });
+
+  checkResume();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "你是不是太心软了？60 题自测 · 边界与教养一致性",
+  "description": "60 道行为题，6 个维度：规则一致性、心软退让、物质补偿、后果承接、家庭口径、回避复盘。不联网、不上传，答案只保存在本机浏览器。",
+  "inLanguage": "zh-CN",
+  "url": "https://dujeongil-galaxy.github.io/internet-addiction-camps/soft-boundary-quiz/",
+  "isPartOf": { "@type": "WebSite", "name": "戒网瘾学校之后", "url": "https://dujeongil-galaxy.github.io/internet-addiction-camps/" },
+  "publisher": { "@type": "Organization", "name": "双休购 ShuangxiuGo" }
+}
+</script>
+
+<!-- FLN-CARDS:START -->
+<style id="friend-links-cards">
+#friend-links{max-width:920px;margin:36px auto 16px;padding-top:22px;border-top:1px solid #e2e8f0}
+#friend-links .fl-head{font-size:12px;letter-spacing:.18em;color:#64748b;margin:0 0 14px;font-weight:600}
+#friend-links .src-btn{display:inline-block;margin:0 0 14px;padding:7px 15px;border:1px solid #059669;border-radius:999px;background:#ecfdf5;color:#047857;font-size:12px;font-weight:600;text-decoration:none;transition:.18s}
+#friend-links .src-btn:hover{background:#d1fae5;transform:translateY(-1px)}
+#friend-links .fl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+#friend-links .fl-card{display:block;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;text-decoration:none;transition:.18s}
+#friend-links .fl-card:hover{border-color:#94a3b8;background:#f8fafc;transform:translateY(-1px)}
+#friend-links .fl-card b{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:#059669}
+#friend-links .fl-card span{display:block;font-size:11.5px;color:#64748b;line-height:1.6}
+@media(max-width:640px){#friend-links .fl-grid{grid-template-columns:1fr}}
+</style>
+<section id="friend-links">
+  <h3 class="fl-head">友情链接</h3>
+  <a class="src-btn" href="https://github.com/dujeongil-galaxy/internet-addiction-camps" target="_blank" rel="noopener" data-src-btn="1">查看源码 ↗</a>
+  <div class="fl-grid">
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/computer-network-beginner-guide/" target="_blank" rel="noopener"><b>计算机网络入门教程</b><span>—— 从 localhost:3000 讲透 IP、端口、DNS、TCP/HTTP 与 HTTPS</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/12321-complaint-guide/" target="_blank" rel="noopener"><b>12321 投诉骚扰电话指南</b><span>—— 骚扰电话举报全流程与填表要点</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/shuangxiugou/" target="_blank" rel="noopener"><b>双休购 ShuangxiuGo</b><span>—— 各行业双休公司名录与品牌评级</span></a>
+  <a class="fl-card" href="https://github.com/dujeongil-galaxy/git-github-tutorial" target="_blank" rel="noopener"><b>Git 与 GitHub 中文教程</b><span>—— 从底层讲透 Git 与 GitHub（四语）</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/" target="_blank" rel="noopener"><b>隧道 · 九十秒</b><span>—— 隧道大巴起火逃生决策模拟，90 秒硬死线，四语</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/" target="_blank" rel="noopener"><b>家庭教育 · Switch 退货话题讨论</b><span>—— 攒钱买主机被退的亲子与游戏观讨论</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/tunnel-fire-escape/" target="_blank" rel="noopener"><b>隧道火灾怎么逃生</b><span>—— 隧道起火自救指南：三秒决策 + 一分钟清单</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/teacher-student-conflict-cases/" target="_blank" rel="noopener"><b>师生冲突对比</b><span>—— 两类师生冲突事件的事实对比、责任定性与站长观点</span></a>
+  <a class="fl-card" href="https://github.com/dujeongil-galaxy/investment-formulas/blob/main/formulas.md" target="_blank" rel="noopener"><b>投资理财五个公式笔记</b></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/jp-attacks/" target="_blank" rel="noopener"><b>两起恶性事件记录</b><span>—— 东京推人、深圳刺童两起事件的公开记录</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/crab-pain/" target="_blank" rel="noopener"><b>螃蟹有痛觉吗？</b><span>—— 甲壳类疼痛观察笔记</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/why-i-like-korea/" target="_blank" rel="noopener"><b>哈韩的一个理由</b><span>—— 关于猫、善意与清醒的喜欢</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/chengdu-metro-16-years/" target="_blank" rel="noopener"><b>成都地铁 16 年</b><span>—— 从 1 条线到 758 公里的线网生长可视化</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/etc-fee-comparison/" target="_blank" rel="noopener"><b>车载 ETC 与 NOA 收费对比</b><span>—— 各车企 ETC 与智驾订阅收费对比</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/" target="_blank" rel="noopener"><b>站点首页</b><span>—— 同一账号下所有项目的入口</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/dating-data-factcheck/" target="_blank" rel="noopener"><b>婚恋数据溯源核查</b><span>—— 婚恋数据核查与防骗指南</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/putian-hospital-list/" target="_blank" rel="noopener"><b>莆田系医院名单查询</b><span>—— 公开数据整理的莆田系医院名单</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/nanjing-223-highrise-fire/" target="_blank" rel="noopener"><b>南京 2·23 高层火灾复盘</b><span>—— 34 层高楼电动车火灾、烟囱效应与责任链</span></a>
+  <a class="fl-card" href="https://github.com/dujeongil-galaxy/baoli-nianjian-weiquan" target="_blank" rel="noopener"><b>车主年检维权指南</b><span>—— 暴力年检现场处置、证据固定与投诉渠道</span></a>
+  <a class="fl-card" href="https://github.com/dujeongil-galaxy/visa-mastercard-balance-ledger" target="_blank" rel="noopener"><b>Visa / Mastercard 多币种余额账本</b><span>—— 手动余额与记账，支持 CNY，不绑卡不联网</span></a>
+  <a class="fl-card" href="https://github.com/dujeongil-galaxy/android-daily-checkin-reminder" target="_blank" rel="noopener"><b>Android 每日打卡提醒</b><span>—— 应用打卡清单、今日待办、一键跳转与本地提醒</span></a>
+  <a class="fl-card" href="https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/" target="_blank" rel="noopener"><b>手机被盗应急指南</b><span>—— 手机丢失后的挂失、冻结与止损全流程</span></a>
+  </div>
+</section>
+<!-- FLN-CARDS:END -->
+</body>
+</html>

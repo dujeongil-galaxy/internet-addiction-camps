@@ -18,6 +18,7 @@
 ## 자기 점검 페이지와 추천 카드
 
 - 60문항 자기 점검: https://dujeongil-galaxy.github.io/internet-addiction-camps/am-i-a-good-parent/ — 여섯 영역에 각 10문항, 모두 행동을 묻는 문항입니다. 답은 브라우저에만 저장됩니다. 문항은 당분간 중국어로만 제공합니다. 번역하면 문장의 무게가 달라지기 때문에 다른 언어판은 아직 만들지 않았습니다. 페이지에 소스 버튼이 있습니다.
+- 경계 자기 점검: https://dujeongil-galaxy.github.io/internet-addiction-camps/soft-boundary-quiz/ — 같은 60문항으로 규칙 일관성, 양보, 물질 보상, 결과 수용, 가정 내 합의, 회피와 복습에 초점을 맞춰 세운 규칙이 지켜지는지 봅니다. 답은 브라우저에만, 중국어로만 제공합니다.
 - 추천 카드: 홈 페이지에 「브레이크아웃 13」(Steam App 2095300) 카드를 걸었습니다. 단순한 링크가 아닙니다. ALT Lab이 2023년에 출시한 풀 모션 비디오 인터랙티브 내러티브 게임으로, 실제 사건을 바탕으로 합니다. 추천 이유: 이 기록은 사건 이후에 쓰였지만, 게임에서는 안에 있는 입장에서 선택할 수 있고 '네 잘해주려는 거야'가 절차로 분해됩니다.
 
 ## 구성
@@ -43,6 +44,7 @@
 ```
 index.html                      중국어 원본 페이지(인라인 CSS, 타임라인, JSON-LD)
 am-i-a-good-parent/index.html   60문항 자기 점검(중국어만, 소스 버튼 포함)
+soft-boundary-quiz/index.html   경계 자기 점검(중국어만, 소스 버튼 포함)
 en/ ja/ ko/                     4개 언어 정적 페이지(i18n_build.py 생성)
 scripts/i18n-data.tsv           4개 언어 사전
 scripts/i18n_build.py           정적 페이지 생성기
