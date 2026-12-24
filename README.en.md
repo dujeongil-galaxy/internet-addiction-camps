@@ -5,6 +5,8 @@
 
 # After the "Internet Addiction Camp": the 2016 Zhaodong matricide case
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 A case record page: timeline, the institution behind it, and what the court decided. In February 2016 a 16-year-old girl in Zhaodong, Heilongjiang, was taken away by three instructors from a Shandong "reform school" her parents had paid for. On 16 September 2016 her mother died after being held captive at home for eight days; the autopsy showed an empty stomach and death by respiratory and circulatory failure. The daughter surrendered, was convicted of intentional injury, and sentenced to seven years. Afterwards the Shandong education department found the school had used corporal punishment and ordered it to stop the relevant operations.
 
 **Live page:** https://dujeongil-galaxy.github.io/internet-addiction-camps/
